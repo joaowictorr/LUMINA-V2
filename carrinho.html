@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho | Lumina Livros</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <a href="homepage.html" class="logo">
+      <img src="img/logo/lumina-logo.svg" alt="Lumina Livros">
+    </a>
+    <nav>
+      <ul class="menu-principal">
+        <li><a href="homepage.html">Início</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="empresa.html">Empresa</a></li>
+        <li><a href="documento.html">Documentos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" style="padding-top: var(--espaco-md);">
+    <h1>Carrinho</h1>
+
+    <!-- carrinho com itens (montado por js/carrinho.js) -->
+    <div id="carrinho-conteudo" class="carrinho-layout" hidden>
+      <section aria-labelledby="titulo-itens">
+        <div class="carrinho-cabecalho">
+          <h2 id="titulo-itens">Seus itens</h2>
+          <button type="button" id="botao-limpar" class="carrinho-limpar">Esvaziar carrinho</button>
+        </div>
+        <ul id="lista-carrinho" class="lista-carrinho"></ul>
+      </section>
+
+      <aside class="resumo-pedido" aria-labelledby="titulo-resumo">
+        <h2 id="titulo-resumo">Resumo do pedido</h2>
+        <div class="resumo-linha"><span id="resumo-qtd">Subtotal</span><span id="resumo-subtotal"></span></div>
+        <div class="resumo-linha desconto" id="linha-desconto"><span>Desconto PIX (5%)</span><span id="resumo-desconto"></span></div>
+        <div class="resumo-linha total"><span>Total</span><span id="resumo-total"></span></div>
+
+        <fieldset>
+          <legend>Forma de pagamento</legend>
+          <label class="opcao-pagamento">
+            <input type="radio" name="pagamento" value="pix" checked>
+            <span>PIX <small id="detalhe-pix"></small></span>
+          </label>
+          <label class="opcao-pagamento">
+            <input type="radio" name="pagamento" value="cartao">
+            <span>Cartão de crédito <small id="detalhe-cartao"></small></span>
+          </label>
+        </fieldset>
+
+        <button type="button" id="botao-finalizar" class="botao">Finalizar compra</button>
+        <a href="catalogo.html" class="continuar-comprando">Continuar comprando</a>
+      </aside>
+    </div>
+
+    <!-- carrinho vazio -->
+    <div id="carrinho-vazio" class="carrinho-vazio" hidden>
+      <img src="img/logo/lumina-icone.svg" alt="" data-logo-fixa>
+      <h2>Seu carrinho está vazio</h2>
+      <p>Escolha um livro no catálogo e clique em Comprar para ele aparecer aqui.</p>
+      <a href="catalogo.html" class="botao">Ver catálogo</a>
+    </div>
+  </main>
+
+  <dialog id="dialogo-pedido" class="pedido-dialogo" aria-labelledby="titulo-pedido">
+    <h2 id="titulo-pedido">Pedido recebido</h2>
+    <p id="texto-pedido"></p>
+    <a href="catalogo.html" class="botao">Voltar ao catálogo</a>
+  </dialog>
+
+  <footer class="rodape">
+    <p>Ciência da Computação | Desenvolvimento Web | Turma B</p>
+    <p>João Wíctor Gomes Rodrigues de Oliveira · Leonardo Maneiro · Nathan Henrique da Silva Carvalho</p>
+  </footer>
+
+  <script src="js/produtos-dados.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/carrinho.js"></script>
+</body>
+</html>

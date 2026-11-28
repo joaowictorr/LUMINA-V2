@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesquisar | Lumina Livros</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <a href="homepage.html" class="logo">
+      <img src="img/logo/lumina-logo.svg" alt="Lumina Livros">
+    </a>
+    <nav>
+      <ul class="menu-principal">
+        <li><a href="homepage.html">Início</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="empresa.html">Empresa</a></li>
+        <li><a href="documento.html">Documentos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" style="padding-top: var(--espaco-md); padding-bottom: var(--espaco-lg);">
+    <h1>Pesquisar</h1>
+    <p class="subtitulo-pagina">Busque pelo título, autor ou gênero. Aparecem só os livros disponíveis para compra.</p>
+
+    <form class="campo-pesquisa" role="search" id="form-pesquisa">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="campo-busca" class="sr-only" style="position:absolute;left:-9999px;">Pesquisar livros</label>
+      <input type="search" id="campo-busca" name="q" placeholder="Ex.: Jogos Vorazes, Agatha Christie, Suspense" autocomplete="off" list="sugestoes-titulos">
+      <datalist id="sugestoes-titulos"></datalist>
+      <button type="button" class="limpar-pesquisa" id="limpar-pesquisa" aria-label="Limpar pesquisa" hidden>×</button>
+    </form>
+
+    <p id="resultado-pesquisa" class="resultado-pesquisa" aria-live="polite"></p>
+    <div id="grade-pesquisa" class="grade-lancamentos"></div>
+    <div id="pesquisa-vazia" class="pesquisa-vazia" hidden></div>
+  </main>
+
+  <footer class="rodape">
+    <p>Ciência da Computação | Desenvolvimento Web | Turma B</p>
+    <p>João Wíctor Gomes Rodrigues de Oliveira · Leonardo Maneiro · Nathan Henrique da Silva Carvalho</p>
+  </footer>
+
+  <script src="js/produtos-dados.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pesquisar.js"></script>
+</body>
+</html>

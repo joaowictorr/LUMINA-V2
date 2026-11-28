@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | Lumina Livros</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <a href="homepage.html" class="logo">
+      <img src="img/logo/lumina-logo.svg" alt="Lumina Livros">
+    </a>
+    <nav>
+      <ul class="menu-principal">
+        <li><a href="homepage.html">Início</a></li>
+        <li><a href="catalogo.html" class="ativo">Catálogo</a></li>
+        <li><a href="empresa.html">Empresa</a></li>
+        <li><a href="documento.html">Documentos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" style="padding-top: var(--espaco-md);">
+    <h1>Catálogo</h1>
+    <p class="subtitulo-pagina">
+      Livros e papelaria selecionados pela Lumina. Use os filtros de gênero para encontrar
+      sua próxima leitura.
+    </p>
+
+    <!-- ===== FILTROS DE GÊNERO (Req 7: lista não ordenada, sem marcadores) =====
+         Preenchida dinamicamente por catalogo.js a partir dos gêneros existentes
+         em produtos-dados.js. Clicar em um item filtra a grade abaixo. -->
+    <section style="margin-top: var(--espaco-lg);">
+      <h2>Filtrar por gênero</h2>
+      <ul id="filtros-genero" class="filtros-genero">
+        <!-- preenchido via JS -->
+      </ul>
+    </section>
+
+    <!-- ===== GRADE DE PRODUTOS ===== -->
+    <section style="margin-top: var(--espaco-md); margin-bottom: var(--espaco-lg);">
+      <div class="secao-titulo">
+        <h2 id="titulo-grade-catalogo">Todos os produtos</h2>
+        <span id="contador-produtos" class="contador-produtos"></span>
+      </div>
+      <div id="grade-catalogo" class="grade-catalogo grade-lancamentos">
+        <!-- preenchido via JS -->
+      </div>
+      <nav id="paginacao" class="paginacao" aria-label="Paginação do catálogo" hidden></nav>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Ciência da Computação | Desenvolvimento Web | Turma B</p>
+    <p>João Wíctor Gomes Rodrigues de Oliveira · Leonardo Maneiro · Nathan Henrique da Silva Carvalho</p>
+  </footer>
+
+  <script src="js/produtos-dados.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

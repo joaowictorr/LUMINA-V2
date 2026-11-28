@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentação | Lumina Livros</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <a href="homepage.html" class="logo">
+      <img src="img/logo/lumina-logo.svg" alt="Lumina Livros">
+    </a>
+    <nav>
+      <ul class="menu-principal">
+        <li><a href="homepage.html">Início</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="empresa.html">Empresa</a></li>
+        <li><a href="documento.html" class="ativo">Documentos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" style="padding-top: var(--espaco-md);">
+    <h1>Documentação do Projeto</h1>
+    <p class="subtitulo-pagina">
+      Central técnica do site Lumina Livros: visão geral do projeto, arquitetura de arquivos,
+      wireframes de todas as páginas e o mapeamento de cada requisito do Mini Projeto Front-End.
+    </p>
+
+    <!-- ===== 1. VISÃO GERAL ===== -->
+    <section style="margin-top: var(--espaco-lg);">
+      <h2>1. Visão Geral</h2>
+      <p>
+        <strong>Lumina Livros</strong> é uma livraria e papelaria online desenvolvida como Mini Projeto
+        da disciplina Desenvolvimento Web (Ciência da Computação, UniCEUB). O site foi construído
+        inteiramente com <strong>HTML5, CSS3 e JavaScript puro</strong> — sem frameworks, bibliotecas
+        externas ou back-end — conforme as restrições da disciplina.
+      </p>
+      <p style="margin-top: var(--espaco-sm);">
+        <em>Lema: "Lumina: Onde cada página acende uma ideia."</em>
+      </p>
+    </section>
+
+    <!-- ===== 2. ARQUITETURA DE ARQUIVOS ===== -->
+    <section style="margin-top: var(--espaco-lg);">
+      <h2>2. Arquitetura de Arquivos</h2>
+      <dl class="lista-arquitetura">
+        <dt>homepage.html</dt>
+        <dd>Página inicial: carrossel de banners no topo (com a propaganda de Amanhecer na Colheita e as de patrocinadores), dois anúncios, lançamentos e logos parceiros.</dd>
+
+        <dt>catalogo.html</dt>
+        <dd>Listagem dos produtos com filtros por gênero e paginação (50 livros por página).</dd>
+
+        <dt>pesquisar.html</dt>
+        <dd>Pesquisa por título, autor ou gênero, mostrando só os livros disponíveis para compra.</dd>
+
+        <dt>galeria.html</dt>
+        <dd>Galeria com as capas de livros organizadas em grade de 3 colunas.</dd>
+
+        <dt>carrinho.html</dt>
+        <dd>Carrinho de compras: itens, quantidades, resumo do pedido e escolha entre PIX e cartão. Os itens ficam salvos no navegador (localStorage).</dd>
+
+        <dt>empresa.html</dt>
+        <dd>Página institucional com as respostas do briefing de 17 questões.</dd>
+
+        <dt>documento.html</dt>
+        <dd>Esta página: documentação técnica, wireframes e mapeamento de requisitos.</dd>
+
+        <dt>paginas-produtos/produto.html</dt>
+        <dd>Template único de produto, preenchido dinamicamente via JavaScript a partir do parâmetro <code>?id=</code> na URL.</dd>
+
+        <dt>js/produtos-dados.js</dt>
+        <dd>Base de dados dos 31 produtos (livros e papelaria), usada por todas as páginas dinâmicas.</dd>
+
+        <dt>css/main.css</dt>
+        <dd>Folha de estilo global: variáveis de design, layout do cabeçalho/rodapé e estilos de cada seção.</dd>
+
+        <dt>img/</dt>
+        <dd>Imagens do site, organizadas em subpastas: <code>produtos/</code>, <code>banners/</code>, <code>logo/</code> e <code>parceiros/</code>.</dd>
+      </dl>
+    </section>
+
+    <!-- ===== 3. WIREFRAMES (Req 8) ===== -->
+    <section style="margin-top: var(--espaco-lg);">
+      <h2>3. Wireframes</h2>
+      <p style="margin-bottom: var(--espaco-md);">
+        Esboços de baixa fidelidade das páginas do site.
+      </p>
+
+      <div class="grade-wireframes">
+
+        <!-- Wireframe: Homepage -->
+        <figure class="wireframe-card">
+          <img class="wireframe-svg" src="img/wireframes/homepage.png" alt="Wireframe: homepage.html">
+          <figcaption>homepage.html</figcaption>
+        </figure>
+
+        <!-- Wireframe: Catálogo -->
+        <figure class="wireframe-card">
+          <img class="wireframe-svg" src="img/wireframes/catalogo.png" alt="Wireframe: catalogo.html">
+          <figcaption>catalogo.html</figcaption>
+        </figure>
+
+        <!-- Wireframe: Galeria -->
+        <figure class="wireframe-card">
+          <img class="wireframe-svg" src="img/wireframes/galeria.png" alt="Wireframe: galeria.html">
+          <figcaption>galeria.html</figcaption>
+        </figure>
+
+        <!-- Wireframe: Empresa -->
+        <figure class="wireframe-card">
+          <img class="wireframe-svg" src="img/wireframes/empresa.png" alt="Wireframe: empresa.html">
+          <figcaption>empresa.html</figcaption>
+        </figure>
+
+        <!-- Wireframe: Documento (esta página) -->
+        <figure class="wireframe-card">
+          <img class="wireframe-svg" src="img/wireframes/documento.png" alt="Wireframe: documento.html">
+          <figcaption>documento.html</figcaption>
+        </figure>
+
+        <!-- Wireframe: Produto -->
+        <figure class="wireframe-card">
+          <img class="wireframe-svg" src="img/wireframes/produto.png" alt="Wireframe: paginas-produtos/produto.html">
+          <figcaption>paginas-produtos/produto.html</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ===== 4. DOCUMENTAÇÃO DISPONÍVEL ===== -->
+    <section style="margin-top: var(--espaco-lg);">
+      <h2>4. Documentação Disponível (Logotipo, Folder e Manual de Marca)</h2>
+      <p style="margin-bottom: var(--espaco-md);">
+        Materiais de identidade visual prontos para uso em qualquer peça da Lumina — no site,
+        em impressos ou em apresentações.
+      </p>
+
+      <div class="grade-materiais">
+
+        <!-- Logotipo -->
+        <article class="card-material">
+          <h3>Logotipo</h3>
+          <div class="preview-logo">
+            <img src="img/logo/lumina-logo.svg" alt="Logotipo Lumina Livros (ícone + nome) para fundo claro" data-logo-fixa>
+          </div>
+          <div class="preview-logo escuro">
+            <img src="img/logo/lumina-logo-escuro.svg" alt="Logotipo Lumina Livros (ícone + nome) para fundo escuro" data-logo-fixa>
+          </div>
+          <p>Versão completa (ícone + nome) para fundo claro e para fundo escuro, e versão apenas do ícone, para espaços reduzidos.</p>
+          <ul class="lista-downloads">
+            <li><a href="img/logo/lumina-logo.svg" download>↓ Logotipo — fundo claro (.svg)</a></li>
+            <li><a href="img/logo/lumina-logo-escuro.svg" download>↓ Logotipo — fundo escuro (.svg)</a></li>
+            <li><a href="img/logo/lumina-icone.svg" download>↓ Ícone isolado (.svg)</a></li>
+          </ul>
+        </article>
+
+        <!-- Manual de marca -->
+        <article class="card-material">
+          <h3>Manual de Marca</h3>
+          <p>Paleta de cores e tipografia oficiais, já em uso em todas as páginas do site (modo claro e modo escuro).</p>
+
+          <p style="margin-top: var(--espaco-sm); font-weight:600;">Paleta de cores</p>
+          <div class="paleta-cores">
+            <div class="cor-amostra"><span style="background:#0A1F5C;"></span>Azul escuro Lumina<br><code>#0A1F5C</code></div>
+            <div class="cor-amostra"><span style="background:#061540;"></span>Azul profundo<br><code>#061540</code></div>
+            <div class="cor-amostra"><span style="background:#FFF7D1;"></span>Amarelo clarinho (fundo)<br><code>#FFF7D1</code></div>
+            <div class="cor-amostra"><span style="background:#FFEBA3;"></span>Amarelo de apoio<br><code>#FFEBA3</code></div>
+            <div class="cor-amostra"><span style="background:#F7D44A;"></span>Amarelo de destaque<br><code>#F7D44A</code></div>
+            <div class="cor-amostra"><span style="background:#07123A;"></span>Fundo do modo escuro<br><code>#07123A</code></div>
+          </div>
+
+          <p style="margin-top: var(--espaco-sm); font-weight:600;">Tipografia</p>
+          <p style="font-family: var(--fonte-titulo); font-size: 1.3rem;">Playfair Display — títulos (h1, h2)</p>
+          <p style="font-family: var(--fonte-corpo);">Inter — corpo de texto (p)</p>
+        </article>
+
+        <!-- Folder institucional -->
+        <article class="card-material">
+          <h3>Folder Institucional</h3>
+          <p>Peça de uma página com apresentação da marca, pronta para impressão ou envio digital.</p>
+          <a class="botao" href="documentos/Folder-Institucional-Lumina.pdf" download>↓ Baixar folder (PDF)</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== 5. REQUISITOS ATENDIDOS ===== -->
+    <section style="margin-top: var(--espaco-lg);">
+      <h2>5. Requisitos Atendidos</h2>
+      <table class="tabela-requisitos">
+        <caption style="text-align:left; margin-bottom: var(--espaco-xs);">
+          Mapeamento entre os requisitos do Mini Projeto e onde cada um foi implementado
+        </caption>
+        <thead>
+          <tr><th>Req.</th><th>Descrição</th><th>Onde está</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2</td><td>Briefing de 17 questões</td><td>empresa.html</td></tr>
+          <tr><td>3</td><td>Menu com mínimo 5 itens</td><td>Cabeçalho, todas as páginas</td></tr>
+          <tr><td>4</td><td>Mín. 25 fotos, 3 colunas, mesmo tamanho</td><td>galeria.html (28 capas)</td></tr>
+          <tr><td>5</td><td>Fundo sem repetição de imagem</td><td>css/main.css (banner-inicial usa degradê, não imagem)</td></tr>
+          <tr><td>8</td><td>Wireframes de todas as páginas</td><td>documento.html (esta página)</td></tr>
+          <tr><td>9</td><td>Formatos de texto (negrito, itálico, citação etc.)</td><td>produto.html</td></tr>
+          <tr><td>11</td><td>Mín. 4 propagandas de patrocinadores</td><td>homepage.html (banners no carrossel)</td></tr>
+          <tr><td>12</td><td>Tabela 5×15 com mesclagens e cores</td><td>paginas-produtos/produto.html</td></tr>
+          <tr><td>16</td><td>CSS em todas as páginas + responsividade</td><td>css/main.css</td></tr>
+          <tr><td>17</td><td>JavaScript: eventos, filtros, DOM</td><td>js/*.js (catalogo.js, produto.js, homepage.js)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== 5. DIVISÃO DE RESPONSABILIDADES ===== -->
+    <section style="margin: var(--espaco-lg) 0;">
+      <h2>6. Divisão de Responsabilidades</h2>
+      <dl class="lista-arquitetura">
+        <dt>João Wíctor Gomes Rodrigues de Oliveira</dt>
+        <dd>Design & identidade visual, tratamento de imagens, homepage.html e galeria.html.</dd>
+
+        <dt>Nathan Henrique da Silva Carvalho</dt>
+        <dd>Briefing/empresa.html, ficha técnica (tabela) e catalogo.html.</dd>
+
+        <dt>Leonardo Maneiro</dt>
+        <dd>CSS global, JavaScript (produtos-dados.js, filtros, eventos) e documentação técnica.</dd>
+      </dl>
+    </section>
+
+    <section style="margin-bottom: var(--espaco-lg);">
+      <h2>7. Planejamento</h2>
+      <a href="documentos/DocumentoDePlanejamento.pdf">Ver Documento de Planejamento (PDF)</a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Ciência da Computação | Desenvolvimento Web | Turma B</p>
+    <p>João Wíctor Gomes Rodrigues de Oliveira · Leonardo Maneiro · Nathan Henrique da Silva Carvalho</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

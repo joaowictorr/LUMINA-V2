@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorias | Lumina Livros</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <a href="homepage.html" class="logo">
+      <img src="img/logo/lumina-logo-escuro.svg" data-logo-fixa alt="Lumina Livros">
+    </a>
+    <nav>
+      <ul class="menu-principal">
+        <li><a href="homepage.html">Início</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="categorias.html" class="ativo">Categorias</a></li>
+        <li><a href="pesquisar.html">Pesquisar</a></li>
+        <li><a href="empresa.html">Empresa</a></li>
+        <li><a href="documento.html">Documentos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" style="padding-top: var(--espaco-md);">
+    <h1>Categorias</h1>
+    <p class="subtitulo-pagina">Escolha um gênero para ver os livros da Lumina.</p>
+
+    <ul id="grade-categorias" class="grade-categorias" style="margin-top: var(--espaco-md); margin-bottom: var(--espaco-lg);">
+      <!-- preenchido via JS -->
+    </ul>
+  </main>
+
+  <footer class="rodape">
+    <p>Ciência da Computação | Desenvolvimento Web | Turma B</p>
+    <p>João Wíctor Gomes Rodrigues de Oliveira · Leonardo Maneiro · Nathan Henrique da Silva Carvalho</p>
+  </footer>
+
+  <script src="js/produtos-dados.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

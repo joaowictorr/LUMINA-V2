@@ -3,7 +3,7 @@
 // O estado fica na URL (?genero=Clássicos&pagina=2), então dá para
 // compartilhar o link e o botão "voltar" do navegador funciona.
 // =====================================================================
-const LIVROS_POR_PAGINA = 50;
+const LIVROS_POR_PAGINA = 40;
 
 const estado = { genero: 'Todos', pagina: 1 };
 
@@ -136,8 +136,65 @@ function montarFiltrosGenero() {
   });
 }
 
+// ---------------------------------------------------------------------
+// Página de favoritos: mostra os livros marcados com o coração.
+// Os ids ficam guardados no navegador pelo objeto Favoritos (main.js).
+// ---------------------------------------------------------------------
+function montarFavoritos() {
+  const grade = document.querySelector('#grade-favoritos');
+  if (!grade) return;
+  const conteudo = document.querySelector('#favoritos-conteudo');
+  const vazio = document.querySelector('#favoritos-vazio');
+  const contador = document.querySelector('#contador-favoritos-pagina');
+
+  function desenhar() {
+    const lista = Favoritos.obter()
+      .map((id) => produtos.find((p) => p.id === id))
+      .filter(Boolean);
+    conteudo.hidden = lista.length === 0;
+    vazio.hidden = lista.length > 0;
+    grade.innerHTML = lista.map(criarCardProduto).join('');
+    if (contador) contador.textContent = `${lista.length} ${lista.length === 1 ? 'livro' : 'livros'}`;
+  }
+  document.addEventListener('favoritos:mudou', desenhar);
+  desenhar();
+}
+
+// ---------------------------------------------------------------------
+// Página de categorias: um cartão por gênero de livro, com algumas capas.
+// Cada cartão leva ao catálogo já filtrado (catalogo.html?genero=...).
+// ---------------------------------------------------------------------
+function montarCategorias() {
+  const lista = document.querySelector('#grade-categorias');
+  if (!lista) return;
+
+  const livros = produtos.filter((p) => p.categoria === 'Livro');
+  const generos = [...new Set(livros.map((p) => p.genero))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+  const cartao = (titulo, link, doGenero) => {
+    const capas = doGenero.filter((p) => p.imagem).slice(0, 3)
+      .map((p) => `<img src="${p.imagem}" alt="" loading="lazy">`).join('');
+    return `
+      <li>
+        <a class="card-categoria" href="${link}">
+          <div class="capas-categoria">${capas}</div>
+          <h3>${titulo}</h3>
+          <p class="categoria-qtd">${doGenero.length} ${doGenero.length === 1 ? 'livro' : 'livros'}</p>
+          <span class="categoria-ver">Ver categoria →</span>
+        </a>
+      </li>`;
+  };
+
+  lista.innerHTML =
+    cartao('Todos os livros', 'catalogo.html', livros) +
+    generos.map((g) => cartao(g, 'catalogo.html?genero=' + encodeURIComponent(g), livros.filter((p) => p.genero === g))).join('');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  // se esta página não tiver a grade do catálogo, não faz nada (script global)
+  montarFavoritos();
+  montarCategorias();
+
+  // se esta página não tiver a grade do catálogo, não faz mais nada (script global)
   if (!document.querySelector('#grade-catalogo')) return;
 
   montarFiltrosGenero();

@@ -67,24 +67,157 @@ const Carrinho = (function () {
   return { obter, adicionar, definir, remover, limpar, totalItens, atualizarContador };
 })();
 
-// Ícone do carrinho no menu (todas as páginas)
+
+// =====================================================================
+// Favoritos: lista de ids guardada no navegador (localStorage).
+// Usada pelo botão "Favoritar" do produto, pelos corações dos cards,
+// pela página favoritos.html e pelo contador do cabeçalho.
+// =====================================================================
+const Favoritos = (function () {
+  const CHAVE = 'lumina-favoritos';
+
+  function obter() {
+    try {
+      const lista = JSON.parse(localStorage.getItem(CHAVE));
+      return Array.isArray(lista) ? lista : [];
+    } catch (e) { return []; }
+  }
+  function salvar(lista) {
+    try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch (e) {}
+    atualizarContador();
+    document.dispatchEvent(new CustomEvent('favoritos:mudou'));
+  }
+  function tem(id) { return obter().includes(Number(id)); }
+  function alternar(id) {
+    id = Number(id);
+    const lista = obter();
+    const novaLista = lista.includes(id) ? lista.filter((x) => x !== id) : [...lista, id];
+    salvar(novaLista);
+    return novaLista.includes(id);
+  }
+  function atualizarContador() {
+    const total = obter().length;
+    document.querySelectorAll('.contador-favoritos').forEach((el) => {
+      el.textContent = total;
+      el.hidden = total === 0;
+    });
+    document.querySelectorAll('.link-favoritos').forEach((a) => {
+      a.setAttribute('aria-label', total ? `Favoritos, ${total} ${total === 1 ? 'livro' : 'livros'}` : 'Favoritos');
+    });
+  }
+
+  return { obter, tem, alternar, atualizarContador };
+})();
+
+// Cabeçalho (todas as páginas): faixa de avisos no topo e ícone do carrinho na barra principal
 document.addEventListener('DOMContentLoaded', () => {
-  const menu = document.querySelector('.menu-principal');
-  if (!menu) return;
+  const cabecalho = document.querySelector('.cabecalho');
+  if (!cabecalho) return;
 
   // as páginas dentro de /paginas-produtos usam "../" nos links
   const prefixo = document.querySelector('.logo')?.getAttribute('href').startsWith('../') ? '../' : '';
   const naPaginaCarrinho = /carrinho\.html$/.test(window.location.pathname);
 
-  const item = document.createElement('li');
-  item.innerHTML = `
-    <a href="${prefixo}carrinho.html" class="link-carrinho ${naPaginaCarrinho ? 'ativo' : ''}" ${naPaginaCarrinho ? 'aria-current="page"' : ''}>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+  // faixa fina acima do cabeçalho (só informações reais do site)
+  const faixa = document.createElement('div');
+  faixa.className = 'faixa-topo';
+  faixa.innerHTML = `
+    <span>25 filiais em 4 estados</span>
+    <span>5% de desconto no PIX · parcele em até ${MAX_PARCELAS}x no cartão</span>`;
+  document.body.insertBefore(faixa, cabecalho);
+
+  // grupo de ações à direita: entrar, favoritos e carrinho
+  const acoes = document.createElement('div');
+  acoes.className = 'cabecalho-acoes';
+
+  // login: o botão já existe, mas o sistema de login será implementado depois
+  const entrar = document.createElement('button');
+  entrar.type = 'button';
+  entrar.className = 'botao-entrar';
+  entrar.innerHTML = `
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+    <span class="entrar-texto"><small>Olá, faça seu login</small><strong>Entrar</strong></span>`;
+  acoes.appendChild(entrar);
+
+  const dialogoLogin = document.createElement('dialog');
+  dialogoLogin.className = 'pedido-dialogo';
+  dialogoLogin.setAttribute('aria-labelledby', 'titulo-login');
+  dialogoLogin.innerHTML = `
+    <h2 id="titulo-login">Entrar na Lumina</h2>
+    <p>O login e o cadastro ainda estão em desenvolvimento e ficarão disponíveis em uma próxima versão do site.</p>
+    <button type="button" class="botao">Entendi</button>`;
+  document.body.appendChild(dialogoLogin);
+  entrar.addEventListener('click', () => dialogoLogin.showModal());
+  dialogoLogin.querySelector('button').addEventListener('click', () => dialogoLogin.close());
+  dialogoLogin.addEventListener('click', (e) => { if (e.target === dialogoLogin) dialogoLogin.close(); });
+
+  // favoritos, com contador
+  const naPaginaFavoritos = /favoritos\.html$/.test(window.location.pathname);
+  const favoritos = document.createElement('a');
+  favoritos.href = prefixo + 'favoritos.html';
+  favoritos.className = 'link-favoritos' + (naPaginaFavoritos ? ' ativo' : '');
+  if (naPaginaFavoritos) favoritos.setAttribute('aria-current', 'page');
+  favoritos.innerHTML = `
+    <span class="carrinho-icone">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      <span class="contador-favoritos" hidden>0</span>
+    </span>
+    <span class="visualmente-oculto">Favoritos</span>`;
+  acoes.appendChild(favoritos);
+
+  // carrinho, com contador
+  const link = document.createElement('a');
+  link.href = prefixo + 'carrinho.html';
+  link.className = 'link-carrinho' + (naPaginaCarrinho ? ' ativo' : '');
+  if (naPaginaCarrinho) link.setAttribute('aria-current', 'page');
+  link.innerHTML = `
+    <span class="carrinho-icone">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
       <span class="contador-carrinho" hidden>0</span>
-    </a>`;
-  menu.appendChild(item);
+    </span>
+    <span class="carrinho-texto">Carrinho</span>`;
+  acoes.appendChild(link);
+
+  cabecalho.appendChild(acoes);
   Carrinho.atualizarContador();
+  Favoritos.atualizarContador();
 });
+
+// Coração em cada card de livro (home, catálogo, pesquisa, favoritos...).
+// Os cards são montados por outros scripts, então observamos a página.
+(function () {
+  const CORACAO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+
+  function pintar(botao) {
+    const ativo = Favoritos.tem(botao.dataset.id);
+    botao.setAttribute('aria-pressed', ativo);
+    botao.setAttribute('aria-label', (ativo ? 'Remover dos favoritos: ' : 'Favoritar: ') + botao.dataset.titulo);
+  }
+
+  function decorarCards() {
+    document.querySelectorAll('.card-lancamento:not([data-favorito])').forEach((card) => {
+      const link = card.querySelector('a[href*="produto.html?id="]');
+      if (!link) return;
+      card.dataset.favorito = '1';
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'botao-favorito-card';
+      botao.dataset.id = new URL(link.href, window.location.href).searchParams.get('id');
+      botao.dataset.titulo = card.querySelector('h3')?.textContent.trim() || 'livro';
+      botao.innerHTML = CORACAO;
+      pintar(botao);
+      botao.addEventListener('click', () => Favoritos.alternar(botao.dataset.id));
+      card.appendChild(botao);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    decorarCards();
+    new MutationObserver(decorarCards).observe(document.body, { childList: true, subtree: true });
+  });
+  document.addEventListener('favoritos:mudou', () =>
+    document.querySelectorAll('.botao-favorito-card').forEach(pintar));
+})();
 
 // "em até 2x de R$ 25,08 sem juros" (ou "à vista" quando não dá para parcelar)
 function textoParcelamento(preco) {

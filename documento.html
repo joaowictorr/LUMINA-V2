@@ -10,12 +10,14 @@
 
   <header class="cabecalho">
     <a href="homepage.html" class="logo">
-      <img src="img/logo/lumina-logo.svg" alt="Lumina Livros">
+      <img src="img/logo/lumina-logo-escuro.svg" data-logo-fixa alt="Lumina Livros">
     </a>
     <nav>
       <ul class="menu-principal">
         <li><a href="homepage.html">Início</a></li>
         <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="categorias.html">Categorias</a></li>
+        <li><a href="pesquisar.html">Pesquisar</a></li>
         <li><a href="empresa.html">Empresa</a></li>
         <li><a href="documento.html" class="ativo">Documentos</a></li>
       </ul>
@@ -60,7 +62,13 @@
         <dd>Galeria com as capas de livros organizadas em grade de 3 colunas.</dd>
 
         <dt>carrinho.html</dt>
-        <dd>Carrinho de compras: itens, quantidades, resumo do pedido e escolha entre PIX e cartão. Os itens ficam salvos no navegador (localStorage).</dd>
+        <dd>Carrinho de compras: itens, quantidades, resumo do pedido e escolha entre PIX e cartão. Inclui o endereço de entrega, com busca de CEP. Os itens e o endereço ficam salvos no navegador (localStorage).</dd>
+
+        <dt>categorias.html</dt>
+        <dd>Lista os gêneros de livros em cartões com capas; cada cartão abre o catálogo já filtrado (catalogo.html?genero=...).</dd>
+
+        <dt>favoritos.html</dt>
+        <dd>Livros marcados com o coração, guardados no navegador (localStorage).</dd>
 
         <dt>empresa.html</dt>
         <dd>Página institucional com as respostas do briefing de 17 questões.</dd>
@@ -72,7 +80,7 @@
         <dd>Template único de produto, preenchido dinamicamente via JavaScript a partir do parâmetro <code>?id=</code> na URL.</dd>
 
         <dt>js/produtos-dados.js</dt>
-        <dd>Base de dados dos 31 produtos (livros e papelaria), usada por todas as páginas dinâmicas.</dd>
+        <dd>Base de dados dos 100 livros, usada por todas as páginas dinâmicas.</dd>
 
         <dt>css/main.css</dt>
         <dd>Folha de estilo global: variáveis de design, layout do cabeçalho/rodapé e estilos de cada seção.</dd>

@@ -10,12 +10,14 @@
 
   <header class="cabecalho">
     <a href="homepage.html" class="logo">
-      <img src="img/logo/lumina-logo.svg" alt="Lumina Livros">
+      <img src="img/logo/lumina-logo-escuro.svg" data-logo-fixa alt="Lumina Livros">
     </a>
     <nav>
       <ul class="menu-principal">
         <li><a href="homepage.html">Início</a></li>
         <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="categorias.html">Categorias</a></li>
+        <li><a href="pesquisar.html">Pesquisar</a></li>
         <li><a href="empresa.html">Empresa</a></li>
         <li><a href="documento.html">Documentos</a></li>
       </ul>
@@ -27,16 +29,68 @@
 
     <!-- carrinho com itens (montado por js/carrinho.js) -->
     <div id="carrinho-conteudo" class="carrinho-layout" hidden>
-      <section aria-labelledby="titulo-itens">
-        <div class="carrinho-cabecalho">
-          <h2 id="titulo-itens">Seus itens</h2>
-          <button type="button" id="botao-limpar" class="carrinho-limpar">Esvaziar carrinho</button>
-        </div>
-        <ul id="lista-carrinho" class="lista-carrinho"></ul>
-      </section>
+      <div class="carrinho-coluna">
+        <section aria-labelledby="titulo-itens">
+          <div class="carrinho-cabecalho">
+            <h2 id="titulo-itens">Seus itens</h2>
+            <button type="button" id="botao-limpar" class="carrinho-limpar">Esvaziar carrinho</button>
+          </div>
+          <ul id="lista-carrinho" class="lista-carrinho"></ul>
+        </section>
+
+        <section class="endereco-entrega" aria-labelledby="titulo-endereco">
+          <div class="carrinho-cabecalho">
+            <h2 id="titulo-endereco">Endereço de entrega</h2>
+            <span id="endereco-status" class="endereco-status" hidden>Endereço salvo</span>
+          </div>
+
+          <form id="form-endereco" class="form-endereco" autocomplete="on">
+            <div class="campo campo-6">
+              <label for="end-nome">Nome de quem vai receber</label>
+              <input type="text" id="end-nome" name="nome" autocomplete="name" required>
+            </div>
+            <div class="campo campo-2">
+              <label for="end-cep">CEP</label>
+              <input type="text" id="end-cep" name="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" pattern="\d{5}-?\d{3}" autocomplete="postal-code" required>
+            </div>
+            <div class="campo campo-4">
+              <label for="end-rua">Rua / Avenida</label>
+              <input type="text" id="end-rua" name="rua" autocomplete="address-line1" required>
+            </div>
+            <div class="campo campo-2">
+              <label for="end-numero">Número</label>
+              <input type="text" id="end-numero" name="numero" placeholder="Ex.: 120 ou S/N" required>
+            </div>
+            <div class="campo campo-4">
+              <label for="end-complemento">Complemento <small>(opcional)</small></label>
+              <input type="text" id="end-complemento" name="complemento" placeholder="Apto, bloco, referência...">
+            </div>
+            <div class="campo campo-3">
+              <label for="end-bairro">Bairro</label>
+              <input type="text" id="end-bairro" name="bairro" required>
+            </div>
+            <div class="campo campo-2">
+              <label for="end-cidade">Cidade</label>
+              <input type="text" id="end-cidade" name="cidade" autocomplete="address-level2" required>
+            </div>
+            <div class="campo campo-1">
+              <label for="end-uf">UF</label>
+              <select id="end-uf" name="uf" required>
+                <option value="">--</option>
+              </select>
+            </div>
+
+            <div class="endereco-acoes campo-6">
+              <button type="submit" class="botao">Salvar endereço</button>
+              <p id="endereco-mensagem" class="endereco-mensagem" role="status"></p>
+            </div>
+          </form>
+        </section>
+      </div>
 
       <aside class="resumo-pedido" aria-labelledby="titulo-resumo">
         <h2 id="titulo-resumo">Resumo do pedido</h2>
+        <p id="resumo-endereco" class="resumo-endereco">Informe o endereço de entrega ao lado.</p>
         <div class="resumo-linha"><span id="resumo-qtd">Subtotal</span><span id="resumo-subtotal"></span></div>
         <div class="resumo-linha desconto" id="linha-desconto"><span>Desconto PIX (5%)</span><span id="resumo-desconto"></span></div>
         <div class="resumo-linha total"><span>Total</span><span id="resumo-total"></span></div>

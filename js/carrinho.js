@@ -1,6 +1,6 @@
 // =====================================================================
 // Página do carrinho: lista os itens guardados em Carrinho (main.js),
-// permite mudar quantidades, remover e escolher PIX ou cartão.
+// permite mudar quantidades, remover, informar o endereço de entrega e escolher PIX ou cartão.
 // As regras de pagamento (5% no PIX, parcelamento em até 12x com parcela mínima) vêm do main.js.
 // =====================================================================
 
@@ -64,8 +64,89 @@ function atualizarResumo(itens) {
     : `${formatarPreco(subtotal)} à vista`;
 }
 
+
+// ---------------------------------------------------------------------
+// Endereço de entrega: formulário com busca de CEP (ViaCEP) e
+// gravação no navegador (localStorage), para não digitar de novo.
+// ---------------------------------------------------------------------
+const CHAVE_ENDERECO = 'lumina-endereco';
+const ESTADOS = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+
+function lerEndereco() {
+  try { return JSON.parse(localStorage.getItem(CHAVE_ENDERECO)) || null; } catch (e) { return null; }
+}
+
+function mascararCep(valor) {
+  const digitos = valor.replace(/\D/g, '').slice(0, 8);
+  return digitos.length > 5 ? digitos.slice(0, 5) + '-' + digitos.slice(5) : digitos;
+}
+
+function atualizarResumoEndereco(endereco) {
+  const texto = document.querySelector('#resumo-endereco');
+  if (!texto) return;
+  texto.textContent = endereco
+    ? `Enviar para: ${endereco.rua}, ${endereco.numero} — ${endereco.cidade}/${endereco.uf} · CEP ${endereco.cep}`
+    : 'Informe o endereço de entrega ao lado.';
+  document.querySelector('#endereco-status').hidden = !endereco;
+}
+
+function iniciarEndereco() {
+  const form = document.querySelector('#form-endereco');
+  if (!form) return;
+  const campo = (nome) => form.elements[nome];
+  const mensagem = document.querySelector('#endereco-mensagem');
+  const dizer = (texto) => { mensagem.textContent = texto; };
+
+  campo('uf').insertAdjacentHTML('beforeend', ESTADOS.map((uf) => `<option value="${uf}">${uf}</option>`).join(''));
+
+  // preenche com o endereço salvo, se houver
+  const salvo = lerEndereco();
+  if (salvo) Object.keys(salvo).forEach((nome) => { if (campo(nome)) campo(nome).value = salvo[nome]; });
+  atualizarResumoEndereco(salvo);
+
+  // busca o CEP assim que os 8 dígitos forem digitados
+  campo('cep').addEventListener('input', async () => {
+    campo('cep').value = mascararCep(campo('cep').value);
+    const cep = campo('cep').value.replace(/\D/g, '');
+    if (cep.length !== 8) { dizer(''); return; }
+
+    dizer('Buscando CEP...');
+    try {
+      const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+      const dados = await resposta.json();
+      if (dados.erro) { dizer('CEP não encontrado. Confira os números ou preencha o endereço à mão.'); return; }
+      campo('rua').value = dados.logradouro || campo('rua').value;
+      campo('bairro').value = dados.bairro || campo('bairro').value;
+      campo('cidade').value = dados.localidade || '';
+      campo('uf').value = dados.uf || '';
+      dizer('Endereço encontrado. Informe o número.');
+      campo('numero').focus();
+    } catch (erro) {
+      dizer('Não foi possível buscar o CEP agora. Preencha o endereço à mão.');
+    }
+  });
+
+  form.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    gravarEndereco(form);
+    dizer('Endereço salvo neste navegador.');
+  });
+}
+
+// lê o formulário, grava e atualiza o resumo
+function gravarEndereco(form) {
+  const endereco = {};
+  ['nome', 'cep', 'rua', 'numero', 'complemento', 'bairro', 'cidade', 'uf'].forEach((nome) => {
+    endereco[nome] = form.elements[nome].value.trim();
+  });
+  try { localStorage.setItem(CHAVE_ENDERECO, JSON.stringify(endereco)); } catch (e) {}
+  atualizarResumoEndereco(endereco);
+  return endereco;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   if (!document.querySelector('#carrinho-conteudo')) return;
+  iniciarEndereco();
 
   // botões + / − / remover de cada item (um único listener na lista)
   document.querySelector('#lista-carrinho').addEventListener('click', (evento) => {
@@ -86,11 +167,18 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('input[name="pagamento"]').forEach((radio) =>
     radio.addEventListener('change', renderizarCarrinho));
 
-  // Finalizar: não há servidor, então o pedido é apenas simulado
+  // Finalizar: não há servidor, então o pedido é apenas simulado.
+  // Só continua se o endereço de entrega estiver preenchido.
   document.querySelector('#botao-finalizar').addEventListener('click', () => {
+    const form = document.querySelector('#form-endereco');
+    if (!form.reportValidity()) {
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const endereco = gravarEndereco(form);
     const numero = 'LUM-' + String(Date.now()).slice(-6);
     document.querySelector('#texto-pedido').textContent =
-      `Seu pedido ${numero} foi registrado. Este site é um projeto acadêmico, então nenhuma cobrança é feita.`;
+      `Seu pedido ${numero} será enviado para ${endereco.cidade}/${endereco.uf}. Este site é um projeto acadêmico, então nenhuma cobrança é feita.`;
     Carrinho.limpar();
     document.querySelector('#dialogo-pedido').showModal();
   });

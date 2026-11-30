@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favoritos | Lumina Livros</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <a href="homepage.html" class="logo">
+      <img src="img/logo/lumina-logo-escuro.svg" data-logo-fixa alt="Lumina Livros">
+    </a>
+    <nav>
+      <ul class="menu-principal">
+        <li><a href="homepage.html">Início</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="categorias.html">Categorias</a></li>
+        <li><a href="pesquisar.html">Pesquisar</a></li>
+        <li><a href="empresa.html">Empresa</a></li>
+        <li><a href="documento.html">Documentos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" style="padding-top: var(--espaco-md);">
+    <h1>Favoritos</h1>
+    <p class="subtitulo-pagina">Os livros que você marcou com o coração ficam salvos aqui, neste navegador.</p>
+
+    <section id="favoritos-conteudo" style="margin-top: var(--espaco-md); margin-bottom: var(--espaco-lg);" hidden>
+      <div class="secao-titulo">
+        <h2>Seus livros favoritos</h2>
+        <span id="contador-favoritos-pagina" class="contador-produtos"></span>
+      </div>
+      <div id="grade-favoritos" class="grade-catalogo grade-lancamentos">
+        <!-- preenchido via JS -->
+      </div>
+    </section>
+
+    <div id="favoritos-vazio" class="carrinho-vazio" hidden>
+      <img src="img/logo/lumina-icone.svg" alt="" data-logo-fixa>
+      <h2>Nenhum favorito ainda</h2>
+      <p>Clique no coração de um livro, no catálogo ou na página do produto, para guardá-lo aqui.</p>
+      <a href="catalogo.html" class="botao">Ver catálogo</a>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>Ciência da Computação | Desenvolvimento Web | Turma B</p>
+    <p>João Wíctor Gomes Rodrigues de Oliveira · Leonardo Maneiro · Nathan Henrique da Silva Carvalho</p>
+  </footer>
+
+  <script src="js/produtos-dados.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

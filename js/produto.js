@@ -131,17 +131,21 @@ document.addEventListener('DOMContentLoaded', () => {
     preencherLinha('11', 'Uso recomendado', produto.adequacao);
   }
 
-  // --- 5) Botão Favoritar (mantém o ícone de coração; só troca o texto e o preenchimento) ---
+  // --- 5) Botão Favoritar (salva no navegador pelo objeto Favoritos, do main.js) ---
   const botaoFavoritar = document.querySelector('#botao-favoritar');
   if (botaoFavoritar) {
     const rotuloFav = botaoFavoritar.querySelector('#rotulo-favoritar');
     const iconeFav = botaoFavoritar.querySelector('svg');
-    botaoFavoritar.addEventListener('click', () => {
-      const favoritado = botaoFavoritar.classList.toggle('favoritado');
+    const pintarFavorito = () => {
+      const favoritado = Favoritos.tem(produto.id);
+      botaoFavoritar.classList.toggle('favoritado', favoritado);
       if (rotuloFav) rotuloFav.textContent = favoritado ? 'Favoritado' : 'Favoritar';
       if (iconeFav) iconeFav.setAttribute('fill', favoritado ? 'currentColor' : 'none');
       botaoFavoritar.setAttribute('aria-pressed', favoritado);
-    });
+    };
+    botaoFavoritar.addEventListener('click', () => Favoritos.alternar(produto.id));
+    document.addEventListener('favoritos:mudou', pintarFavorito);
+    pintarFavorito();
   }
 
   // --- 6) Botão Carrinho ---

@@ -10,7 +10,7 @@
 
   <header class="cabecalho">
     <a href="homepage.html" class="logo">
-      <img src="img/logo/lumina-logo-escuro.svg" data-logo-fixa alt="Lumina Livros">
+      <img src="api/imagem.php?categoria=logo&nome=lumina-logo-escuro.svg" data-logo-fixa alt="Lumina Livros">
     </a>
     <nav>
       <ul class="menu-principal">
@@ -37,8 +37,7 @@
       <p>
         <strong>Lumina Livros</strong> é uma livraria e papelaria online desenvolvida como Mini Projeto
         da disciplina Desenvolvimento Web (Ciência da Computação, UniCEUB). O site foi construído
-        inteiramente com <strong>HTML5, CSS3 e JavaScript puro</strong> — sem frameworks, bibliotecas
-        externas ou back-end — conforme as restrições da disciplina.
+        com <strong>HTML5, CSS3 e JavaScript puro</strong>, integrado a uma API PHP e ao banco MySQL.
       </p>
       <p style="margin-top: var(--espaco-sm);">
         <em>Lema: "Lumina: Onde cada página acende uma ideia."</em>
@@ -53,7 +52,7 @@
         <dd>Página inicial: carrossel de banners no topo (com a propaganda de Amanhecer na Colheita e as de patrocinadores), dois anúncios, lançamentos e logos parceiros.</dd>
 
         <dt>catalogo.html</dt>
-        <dd>Listagem dos produtos com filtros por gênero e paginação (50 livros por página).</dd>
+        <dd>Listagem dos produtos com filtros por gênero e paginação (40 livros por página).</dd>
 
         <dt>pesquisar.html</dt>
         <dd>Pesquisa por título, autor ou gênero, mostrando só os livros disponíveis para compra.</dd>
@@ -79,8 +78,10 @@
         <dt>paginas-produtos/produto.html</dt>
         <dd>Template único de produto, preenchido dinamicamente via JavaScript a partir do parâmetro <code>?id=</code> na URL.</dd>
 
-        <dt>js/produtos-dados.js</dt>
-        <dd>Base de dados dos 100 livros, usada por todas as páginas dinâmicas.</dd>
+        <dt>js/produtos-api.js</dt>
+        <dd>Carregador compartilhado de produtos via API PHP.</dd>
+        <dt>api/produtos.php e api/imagem.php</dt>
+        <dd>Consultam produtos e imagens no MySQL.</dd>
 
         <dt>css/main.css</dt>
         <dd>Folha de estilo global: variáveis de design, layout do cabeçalho/rodapé e estilos de cada seção.</dd>
@@ -152,16 +153,16 @@
         <article class="card-material">
           <h3>Logotipo</h3>
           <div class="preview-logo">
-            <img src="img/logo/lumina-logo.svg" alt="Logotipo Lumina Livros (ícone + nome) para fundo claro" data-logo-fixa>
+            <img src="api/imagem.php?categoria=logo&nome=lumina-logo.svg" alt="Logotipo Lumina Livros (ícone + nome) para fundo claro" data-logo-fixa>
           </div>
           <div class="preview-logo escuro">
-            <img src="img/logo/lumina-logo-escuro.svg" alt="Logotipo Lumina Livros (ícone + nome) para fundo escuro" data-logo-fixa>
+            <img src="api/imagem.php?categoria=logo&nome=lumina-logo-escuro.svg" alt="Logotipo Lumina Livros (ícone + nome) para fundo escuro" data-logo-fixa>
           </div>
           <p>Versão completa (ícone + nome) para fundo claro e para fundo escuro, e versão apenas do ícone, para espaços reduzidos.</p>
           <ul class="lista-downloads">
-            <li><a href="img/logo/lumina-logo.svg" download>↓ Logotipo — fundo claro (.svg)</a></li>
-            <li><a href="img/logo/lumina-logo-escuro.svg" download>↓ Logotipo — fundo escuro (.svg)</a></li>
-            <li><a href="img/logo/lumina-icone.svg" download>↓ Ícone isolado (.svg)</a></li>
+            <li><a href="api/imagem.php?categoria=logo&nome=lumina-logo.svg" download>↓ Logotipo — fundo claro (.svg)</a></li>
+            <li><a href="api/imagem.php?categoria=logo&nome=lumina-logo-escuro.svg" download>↓ Logotipo — fundo escuro (.svg)</a></li>
+            <li><a href="api/imagem.php?categoria=logo&nome=lumina-icone.svg" download>↓ Ícone isolado (.svg)</a></li>
           </ul>
         </article>
 
@@ -231,7 +232,7 @@
         <dd>Briefing/empresa.html, ficha técnica (tabela) e catalogo.html.</dd>
 
         <dt>Leonardo Maneiro</dt>
-        <dd>CSS global, JavaScript (produtos-dados.js, filtros, eventos) e documentação técnica.</dd>
+        <dd>CSS global, JavaScript (integração de produtos, filtros, eventos) e documentação técnica.</dd>
       </dl>
     </section>
 
@@ -246,6 +247,7 @@
     <p>João Wíctor Gomes Rodrigues de Oliveira · Leonardo Maneiro · Nathan Henrique da Silva Carvalho</p>
   </footer>
 
+  <script src="js/produtos-api.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,8 +1,3 @@
-// =====================================================================
-// Catálogo: filtro por gênero + paginação (50 livros por página).
-// O estado fica na URL (?genero=Clássicos&pagina=2), então dá para
-// compartilhar o link e o botão "voltar" do navegador funciona.
-// =====================================================================
 const LIVROS_POR_PAGINA = 40;
 
 const estado = { genero: 'Todos', pagina: 1 };
@@ -12,6 +7,9 @@ function formatarPrecoCatalogo(preco) {
   return preco != null ? 'R$ ' + preco.toFixed(2).replace('.', ',') : 'Consultar valor';
 }
 
+function obterUrlImagem(produto) {
+  return produto.imagem || '';
+}
 // monta o card de um produto para a grade principal
 function criarCardProduto(produto) {
   const autorOuMarca = produto.autor || produto.marca || '';
@@ -19,7 +17,7 @@ function criarCardProduto(produto) {
   return `
     <article class="card-lancamento" data-genero="${produto.genero}">
       <a href="paginas-produtos/produto.html?id=${produto.id}">
-        <img src="${produto.imagem}" alt="${produto.categoria === 'Livro' ? 'Capa do livro' : 'Foto do produto'} ${produto.titulo}" loading="lazy">
+        <img src="${obterUrlImagem(produto)}" alt="${produto.categoria === 'Livro' ? 'Capa do livro' : 'Foto do produto'} ${produto.titulo}" loading="lazy">
         <div class="card-lancamento-info">
           <span class="card-lancamento-data">${produto.genero}</span>
           <h3>${produto.titulo}</h3>
@@ -149,7 +147,7 @@ function montarFavoritos() {
 
   function desenhar() {
     const lista = Favoritos.obter()
-      .map((id) => produtos.find((p) => p.id === id))
+      .map((id) => produtos.find((p) => p.id === Number(id)))
       .filter(Boolean);
     conteudo.hidden = lista.length === 0;
     vazio.hidden = lista.length > 0;
@@ -172,8 +170,8 @@ function montarCategorias() {
   const generos = [...new Set(livros.map((p) => p.genero))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
   const cartao = (titulo, link, doGenero) => {
-    const capas = doGenero.filter((p) => p.imagem).slice(0, 3)
-      .map((p) => `<img src="${p.imagem}" alt="" loading="lazy">`).join('');
+    const capas = doGenero.filter((p) => p.imagem_id || p.imagem).slice(0, 3)
+  .map((p) => `<img src="${obterUrlImagem(p)}" alt="" loading="lazy">`).join('');
     return `
       <li>
         <a class="card-categoria" href="${link}">
@@ -190,7 +188,8 @@ function montarCategorias() {
     generos.map((g) => cartao(g, 'catalogo.html?genero=' + encodeURIComponent(g), livros.filter((p) => p.genero === g))).join('');
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!(await prepararProdutos())) return;
   montarFavoritos();
   montarCategorias();
 

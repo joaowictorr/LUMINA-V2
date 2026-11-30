@@ -322,13 +322,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const campo = form.querySelector('input');
   campo.value = termoInicial;
 
-  // sugestões de títulos (só nas páginas que carregam produtos-dados.js)
-  if (typeof produtos !== 'undefined') {
-    form.querySelector('datalist').innerHTML = produtos
-      .filter((p) => p.preco != null)
-      .map((p) => `<option value="${p.titulo.replace(/"/g, '&quot;')}"></option>`)
-      .join('');
-  }
+  // Sugestões da API, sem bloquear o cabeçalho.
+  carregarProdutos().then(lista => {
+    const datalist = form.querySelector('datalist');
+    datalist.replaceChildren(...lista.filter(p => p.preco != null).map(p => {
+      const option = document.createElement('option');
+      option.value = p.titulo;
+      return option;
+    }));
+  }).catch(console.error);
 
   // Na página de resultados, o campo do cabeçalho é o campo de busca da página
   const campoDaPagina = document.querySelector('#campo-busca');

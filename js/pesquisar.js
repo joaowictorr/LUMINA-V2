@@ -47,7 +47,8 @@ function cardPesquisa(produto) {
     </article>`;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!(await prepararProdutos())) return;
   const campo = document.querySelector('#campo-busca');
   if (!campo) return;
   const grade = document.querySelector('#grade-pesquisa');

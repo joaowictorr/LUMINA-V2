@@ -1354,7 +1354,7 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); }
 [data-tema="escuro"] .lp .lp-aba[aria-selected="true"] { color: #fff; }
 
 /* logo: a versão escura é trocada pelo main.js; isto evita o "piscar" antes dele rodar */
-[data-tema="escuro"] img[src$="lumina-logo.svg"]:not([data-logo-fixa]) { content: url("../img/logo/lumina-logo-escuro.svg"); }
+[data-tema="escuro"] img[src$="lumina-logo.svg"]:not([data-logo-fixa]) { content: url("../api/imagem.php?categoria=logo&nome=lumina-logo-escuro.svg"); }
 
 
 /* ==========================================================

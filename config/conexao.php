@@ -1,8 +1,7 @@
-
 <?php
 
 $host = 'localhost';
-$banco = 'luminaDB';
+$banco = 'luminadb';
 $usuario = 'root';
 $senha = '';
 

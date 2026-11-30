@@ -10,7 +10,7 @@
 
   <header class="cabecalho">
     <a href="homepage.html" class="logo">
-      <img src="img/logo/lumina-logo-escuro.svg" data-logo-fixa alt="Lumina Livros">
+      <img src="api/imagem.php?categoria=logo&nome=lumina-logo-escuro.svg" data-logo-fixa alt="Lumina Livros">
     </a>
     <nav>
       <ul class="menu-principal">
@@ -33,7 +33,7 @@
 
     <!-- ===== FILTROS DE GÊNERO (Req 7: lista não ordenada, sem marcadores) =====
          Preenchida dinamicamente por catalogo.js a partir dos gêneros existentes
-         em produtos-dados.js. Clicar em um item filtra a grade abaixo. -->
+         na API de produtos. Clicar em um item filtra a grade abaixo. -->
     <section style="margin-top: var(--espaco-lg);">
       <h2>Filtrar por gênero</h2>
       <ul id="filtros-genero" class="filtros-genero">
@@ -59,9 +59,9 @@
     <p>João Wíctor Gomes Rodrigues de Oliveira · Leonardo Maneiro · Nathan Henrique da Silva Carvalho</p>
   </footer>
 
-  <script src="js/produtos-dados.js"></script>
-  <script src="js/catalogo.js"></script>
+  <script src="js/produtos-api.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/catalogo.js"></script>
 </body>
 </html>
 

@@ -144,7 +144,8 @@ function gravarEndereco(form) {
   return endereco;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!(await prepararProdutos())) return;
   if (!document.querySelector('#carrinho-conteudo')) return;
   iniciarEndereco();
 

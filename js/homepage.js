@@ -36,13 +36,22 @@ function criarCardLancamento(produto) {
   `;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!(await prepararProdutos())) return;
   const areaLancamentos = document.querySelector('#grade-lancamentos');
 
   if (!areaLancamentos) return;
 
+  // Resolve os links dos banners pelos títulos atuais, sem IDs fixos.
+  const normalizarBanner = texto => (texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const alvos = ['amanhecer na colheita', 'expresso oriente', 'bons tempos', 'quando'];
+  document.querySelectorAll('#carrossel-trilho .carrossel-slide a').forEach((link, i) => {
+    const alvo = alvos[i];
+    const livro = produtos.find(p => alvo === 'quando' ? normalizarBanner(p.titulo) === alvo : normalizarBanner(p.titulo).includes(alvo));
+    if (livro) link.href = 'paginas-produtos/produto.html?id=' + livro.id;
+  });
   // 1 filtra so os livros com data de publicacao
-  const livros = produtos.filter((item) => item.categoria === 'Livro' && item.publicacao);
+  const livros = produtos.filter((item) => item.categoria === 'Livro' && item.publicacao && item.preco != null);
 
   // 2 ordem do lançamento mais recente para o mais antigo
   livros.sort((a, b) => b.publicacao.localeCompare(a.publicacao));

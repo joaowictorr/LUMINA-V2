@@ -14,7 +14,10 @@ CREATE TABLE IF NOT EXISTS usuarios (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
+
+-- ==========================================
 -- TABELA: PRODUTOS
+-- ==========================================
 CREATE TABLE IF NOT EXISTS produtos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(150) NOT NULL,
@@ -23,8 +26,24 @@ CREATE TABLE IF NOT EXISTS produtos (
     estoque INT NOT NULL DEFAULT 0,
     imagem VARCHAR(255),
     categoria VARCHAR(100),
+
+    autor VARCHAR(150),
+    genero VARCHAR(100),
+    editora VARCHAR(150),
+    isbn10 VARCHAR(20),
+    isbn13 VARCHAR(20),
+    edicao VARCHAR(50),
+    paginas INT,
+    publicacao VARCHAR(30),
+    dimensoes VARCHAR(100),
+    resenha_completa LONGTEXT,
+    idioma VARCHAR(50),
+    tipo_capa VARCHAR(50),
+    serie VARCHAR(150),
+
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 
 
 -- TABELA: PEDIDOS

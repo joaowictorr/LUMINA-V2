@@ -7,6 +7,27 @@ const LIVROS_POR_PAGINA = 40;
 
 const estado = { genero: 'Todos', pagina: 1 };
 
+let produtosCatalogo = [];
+async function carregarProdutosCatalogo() {
+  const resposta = await fetch('api/produtos.php');
+
+  if (!resposta.ok) {
+    throw new Error('Erro ao consultar a API de produtos.');
+  }
+
+  const dados = await resposta.json();
+
+  if (!Array.isArray(dados)) {
+    throw new Error('A API não retornou uma lista válida de produtos.');
+  }
+
+  produtosCatalogo = dados.map((produto) => ({
+    ...produto,
+    id: Number(produto.id),
+    preco: produto.preco != null ? Number(produto.preco) : null
+  }));
+}
+
 // Recebe um número (ex: 60) e devolve "R$ 60,00". Sem preço, devolve "Consultar valor".
 function formatarPrecoCatalogo(preco) {
   return preco != null ? 'R$ ' + preco.toFixed(2).replace('.', ',') : 'Consultar valor';
@@ -35,7 +56,9 @@ function criarCardProduto(produto) {
 }
 
 function produtosFiltrados() {
-  return estado.genero === 'Todos' ? produtos : produtos.filter((p) => p.genero === estado.genero);
+  return estado.genero === 'Todos'
+    ? produtosCatalogo
+    : produtosCatalogo.filter((p) => p.genero === estado.genero);
 }
 
 // quais botões aparecem na paginação: 1 2 3 … 9 (com "…" quando há muitas páginas)
@@ -112,7 +135,7 @@ function atualizarUrl(empilhar) {
 function lerEstadoDaUrl() {
   const params = new URLSearchParams(window.location.search);
   const genero = params.get('genero');
-  estado.genero = genero && produtos.some((p) => p.genero === genero) ? genero : 'Todos';
+  estado.genero = genero && produtosCatalogo.some((p) => p.genero === genero) ? genero : 'Todos';
   estado.pagina = parseInt(params.get('pagina'), 10) || 1;
 }
 
@@ -121,7 +144,7 @@ function montarFiltrosGenero() {
   const listaFiltros = document.querySelector('#filtros-genero');
   if (!listaFiltros) return;
 
-  const generos = [...new Set(produtos.map((p) => p.genero))].sort();
+  const generos = [...new Set(produtosCatalogo.map((p) => p.genero))].sort();
   listaFiltros.innerHTML = ['Todos', ...generos]
     .map((genero) => `<li><button class="botao-filtro" data-genero="${genero}">${genero}</button></li>`)
     .join('');
@@ -190,27 +213,51 @@ function montarCategorias() {
     generos.map((g) => cartao(g, 'catalogo.html?genero=' + encodeURIComponent(g), livros.filter((p) => p.genero === g))).join('');
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   montarFavoritos();
   montarCategorias();
 
-  // se esta página não tiver a grade do catálogo, não faz mais nada (script global)
+  // Se não existir a grade do catálogo, não precisa consultar a API.
   if (!document.querySelector('#grade-catalogo')) return;
 
-  montarFiltrosGenero();
-  lerEstadoDaUrl();
-  renderizar();
-  atualizarUrl(false); // corrige a URL se vinha com página/gênero inválidos
+  const grade = document.querySelector('#grade-catalogo');
 
-  document.querySelector('#paginacao').addEventListener('click', (evento) => {
-    const botao = evento.target.closest('button[data-pagina]');
-    if (!botao || botao.disabled) return;
-    estado.pagina = Number(botao.dataset.pagina);
+  try {
+    // Busca os produtos diretamente do banco de dados.
+    await carregarProdutosCatalogo();
+
+    // Só monta os filtros depois que os produtos forem carregados.
+    montarFiltrosGenero();
+    lerEstadoDaUrl();
     renderizar();
-    atualizarUrl(true);
-    document.querySelector('#titulo-grade-catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+    atualizarUrl(false);
 
-  // botão "voltar/avançar" do navegador
-  window.addEventListener('popstate', () => { lerEstadoDaUrl(); renderizar(); });
+    // Paginação.
+    document.querySelector('#paginacao').addEventListener('click', (evento) => {
+      const botao = evento.target.closest('button[data-pagina]');
+      if (!botao || botao.disabled) return;
+
+      estado.pagina = Number(botao.dataset.pagina);
+      renderizar();
+      atualizarUrl(true);
+
+      document.querySelector('#titulo-grade-catalogo')
+        .scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Botões voltar e avançar do navegador.
+    window.addEventListener('popstate', () => {
+      lerEstadoDaUrl();
+      renderizar();
+    });
+
+  } catch (erro) {
+    console.error('Erro ao carregar catálogo:', erro);
+
+    grade.innerHTML = `
+      <p class="mensagem-erro">
+        Não foi possível carregar os produtos. Tente novamente mais tarde.
+      </p>
+    `;
+  }
 });

@@ -1,175 +1,69 @@
-# Lumina V2 📚✨
+# Lumina Livros
 
-Plataforma web de e-commerce desenvolvida para uma livraria e papelaria, oferecendo navegação por categorias, catálogo de produtos, sistema de busca, lista de favoritos, carrinho de compras e documentação institucional.
+Loja virtual de livraria e papelaria. Projeto final de Desenvolvimento Web (Ciência da Computação, CEUB, Turma B).
 
-O projeto utiliza uma arquitetura integrada entre front-end, back-end em PHP e banco de dados relacional MySQL/MariaDB.
+## Equipe
+- Felipe Alvarenga
+- João Wíctor Gomes R. de Oliveira
+- Leonardo Maneiro
+- Nathan Henrique da Silva Carvalho
 
----
+## Funcionalidades
+- Página inicial, catálogo com filtros, categorias, pesquisa e página de produto
+- Cadastro, login, logout, edição de perfil, troca de senha e exclusão de conta
+- Carrinho com cálculo de subtotal, desconto no PIX (5%), frete e parcelas (até 12x, mínimo de R$ 50 por parcela)
+- Favoritos, carrinho e endereço salvos por conta
+- Preenchimento de endereço pelo CEP (API ViaCEP)
+- Pedidos simulados e histórico em Meus pedidos
+- Modo claro e escuro
 
-## 🚀 Funcionalidades
+## Tecnologias
+HTML5, CSS3, JavaScript, PHP (PDO), MySQL/MariaDB e XAMPP.
 
-- **Página inicial:** banners promocionais, lançamentos, destaques e marcas parceiras.
-- **Catálogo e categorias:** listagem dinâmica de produtos, filtros por gênero e paginação.
-- **Página de produto:** descrição, resenha, ficha técnica, preço, estoque e recomendações.
-- **Pesquisa:** busca por títulos e autores.
-- **Favoritos:** gerenciamento dos produtos salvos pelo usuário.
-- **Carrinho de compras:** adição, remoção, alteração de quantidade e cálculo de valores.
-- **Institucional e documentação:** informações sobre a marca, identidade visual e planejamento.
-- **Integração com banco de dados:** carregamento dinâmico dos produtos e imagens por meio de APIs em PHP.
+## Como executar
+1. Copie a pasta do projeto para `C:\xampp\htdocs`.
+2. No XAMPP, inicie o Apache e o MySQL.
+3. Importe o `banco.sql` em uma instalação sem o banco `luminadb`. Na pasta do projeto, pelo PowerShell:
 
----
+       cmd /c "C:\xampp\mysql\bin\mysql.exe -u root < banco.sql"
 
-## 📁 Estrutura do Projeto
+4. Acesse `http://localhost/NOME-DA-PASTA/homepage.html`.
 
-```text
-LUMINA-V2/
-├── api/
-│   ├── imagem.php
-│   └── produtos.php
-├── config/
-│   └── conexao.php
-├── css/
-│   └── main.css
-├── documentos/
-├── img/
-│   ├── banners/
-│   ├── logo/
-│   ├── parceiros/
-│   ├── produtos/
-│   └── wireframes/
-├── js/
-│   ├── carrinho.js
-│   ├── catalogo.js
-│   ├── homepage.js
-│   ├── main.js
-│   ├── pesquisar.js
-│   ├── produto.js
-│   └── produtos-api.js
-├── paginas-produtos/
-│   └── produto.html
-├── banco.sql
-├── carrinho.html
-├── catalogo.html
-├── categorias.html
-├── documento.html
-├── empresa.html
-├── favoritos.html
-├── homepage.html
-├── pesquisar.html
-└── README.md
-```
+A conexão fica em `config/conexao.php` (usuário `root`, sem senha, apenas para uso local).
+A busca de CEP e as fontes do Google precisam de internet.
 
----
+Se o Apache não puder ser usado, inicie o MySQL e rode na pasta do projeto `C:\xampp\php\php.exe -S localhost:8000`.
 
-## 🛠️ Tecnologias Utilizadas
+## Usuário de teste
+| E-mail | Senha |
+|---|---|
+| usuarioteste@gmail.com | 123456 |
 
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-- PHP
-- PDO
-- MySQL/MariaDB
-- Apache
-- XAMPP
-- Git e GitHub
+Conta apenas para demonstração. Ela precisa estar incluída no `banco.sql`.
 
----
+## Estrutura
+| Caminho | Conteúdo |
+|---|---|
+| `*.html` | Páginas da loja |
+| `cadastro.php`, `login.php`, `perfil.php`, `meus-pedidos.php` | Área da conta |
+| `auth/` | Processamento de cadastro, login e logout |
+| `api/` | Produtos, imagens, sessão, dados da conta, frete e pedidos |
+| `includes/` | Sessão, topo, rodapé, menu da conta e tabela de frete |
+| `config/` | Conexão com o banco |
+| `js/`, `css/` | Scripts e estilos |
+| `documentos/`, `img/wireframes/` | Documentação, folder e wireframes |
 
-## 🗄️ Banco de Dados
-
-O banco de dados `luminadb` possui seis tabelas:
-
+## Banco de dados (`luminadb`)
 | Tabela | Finalidade |
 |---|---|
-| usuarios | Armazenamento dos usuários |
-| produtos | Informações dos produtos |
-| imagens | Armazenamento das imagens em formato binário |
-| pedidos | Registro dos pedidos |
-| itens_pedido | Produtos associados aos pedidos |
-| contatos | Mensagens de contato |
+| `usuarios` | Contas |
+| `dados_usuario` | Carrinho, favoritos e endereço |
+| `produtos` | Catálogo |
+| `imagens` | Capas, banners e logotipos |
+| `pedidos` | Pedidos simulados |
+| `itens_pedido` | Itens de cada pedido |
 
-O arquivo `banco.sql` contém a estrutura do banco, os relacionamentos e os dados iniciais do catálogo.
-
-### Dados iniciais
-
-- 70 produtos.
-- 70 capas de livros.
-- 6 banners promocionais.
-- 3 logotipos e ícones.
-- 12 imagens de parceiros.
-- 91 imagens armazenadas no banco de dados.
-
----
-
-## 🔌 APIs
-
-| Endpoint | Finalidade |
-|---|---|
-| `api/produtos.php` | Retorna os dados dos produtos em JSON |
-| `api/imagem.php?id=ID` | Retorna uma imagem pelo identificador |
-| `api/imagem.php?categoria=CATEGORIA&nome=ARQUIVO` | Retorna uma imagem pela categoria e pelo nome |
-
----
-
-## 💻 Como Executar Localmente
-
-### 1. Instalar o XAMPP
-
-Instale o XAMPP e inicie os serviços Apache e MySQL pelo painel de controle.
-
-### 2. Clonar o repositório
-
-No terminal:
-
-```bash
-cd C:\xampp\htdocs
-git clone https://github.com/joaowictorr/LUMINA-V2.git
-cd LUMINA-V2
-```
-
-### 3. Importar o banco de dados
-
-Abra o PowerShell na pasta do projeto e execute:
-
-```powershell
-cmd /c "C:\xampp\mysql\bin\mysql.exe -u root < banco.sql"
-```
-
-O comando considera a configuração padrão do XAMPP, com o usuário root sem senha.
-
-A importação deve ser realizada em uma instalação nova, sem tabelas previamente existentes no banco `luminadb`.
-
-### 4. Configurar a conexão
-
-Verifique as configurações do arquivo `config/conexao.php`:
-
-- Host: localhost
-- Banco: luminadb
-- Usuário: root
-- Senha: vazia, na configuração padrão do XAMPP.
-
-Essas configurações são destinadas exclusivamente ao ambiente de desenvolvimento local.
-
-### 5. Acessar o sistema
-
-Abra no navegador:
-
-http://localhost/LUMINA-V2/homepage.html
-
-Não abra os arquivos HTML diretamente pelo explorador de arquivos nem utilize o Live Server como substituto do Apache.
-
----
-
-## 📦 Controle de Versão
-
-O projeto utiliza Git e GitHub para desenvolvimento colaborativo.
-
-Cada integrante deve trabalhar em sua própria branch e solicitar a integração das alterações à branch principal por meio de Pull Requests.
-
----
-
-## 📌 Estado do Projeto
-
-O projeto encontra-se em desenvolvimento, com o catálogo de produtos e as imagens integrados ao banco de dados.
-
-As tabelas de usuários, pedidos, itens de pedido e contatos estão preparadas para as próximas etapas de implementação do back-end.
+## Segurança
+- Senhas salvas como hash (`password_hash`) e conferidas com `password_verify`
+- Consultas preparadas com PDO
+- Páginas da conta restritas a usuários logados

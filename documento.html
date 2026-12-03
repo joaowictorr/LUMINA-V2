@@ -17,7 +17,7 @@
         <li><a href="homepage.html">Início</a></li>
         <li><a href="catalogo.html">Catálogo</a></li>
         <li><a href="categorias.html">Categorias</a></li>
-        <li><a href="pesquisar.html">Pesquisar</a></li>
+        <li><a href="meus-pedidos.php">Meus pedidos</a></li>
         <li><a href="empresa.html">Empresa</a></li>
         <li><a href="documento.html" class="ativo">Documentos</a></li>
       </ul>
@@ -26,127 +26,179 @@
 
   <main class="container" style="padding-top: var(--espaco-md);">
     <h1>Documentação do Projeto</h1>
-    <p class="subtitulo-pagina">
-      Central técnica do site Lumina Livros: visão geral do projeto, arquitetura de arquivos,
-      wireframes de todas as páginas e o mapeamento de cada requisito do Mini Projeto Front-End.
-    </p>
+    <p class="subtitulo-pagina">Projeto final de Desenvolvimento Web (Ciência da Computação, CEUB, Turma B): livraria e papelaria online Lumina.</p>
+    <p><a class="botao" data-arquivo href="documentos/Documentacao-ABNT-Lumina.pdf">Documento completo (ABNT, PDF)</a></p>
+    <ul class="doc-indice">
+      <li><a href="#descricao">Descrição e briefing</a></li>
+      <li><a href="#rf">Requisitos funcionais</a></li>
+      <li><a href="#rnf">Requisitos não funcionais</a></li>
+      <li><a href="#rn">Regras de negócio</a></li>
+      <li><a href="#caso-de-uso">Caso de uso</a></li>
+      <li><a href="#fluxo">Diagrama de fluxo</a></li>
+      <li><a href="#wireframes">Wireframes</a></li>
+      <li><a href="#prototipo">Protótipo</a></li>
+      <li><a href="#implementacao">HTML, CSS e JavaScript</a></li>
+      <li><a href="#banco">PHP e banco de dados</a></li>
+      <li><a href="#marca">Marca</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+    </ul>
 
-    <!-- ===== 1. VISÃO GERAL ===== -->
-    <section style="margin-top: var(--espaco-lg);">
-      <h2>1. Visão Geral</h2>
-      <p>
-        <strong>Lumina Livros</strong> é uma livraria e papelaria online desenvolvida como Mini Projeto
-        da disciplina Desenvolvimento Web (Ciência da Computação, UniCEUB). O site foi construído
-        com <strong>HTML5, CSS3 e JavaScript puro</strong>, integrado a uma API PHP e ao banco MySQL.
-      </p>
-      <p style="margin-top: var(--espaco-sm);">
-        <em>Lema: "Lumina: Onde cada página acende uma ideia."</em>
-      </p>
+    <section id="descricao" class="doc-secao">
+      <h2>1. Descrição do projeto e briefing</h2>
+      <p>A Lumina é uma livraria e papelaria que atua no comércio de livros, materiais de papelaria, itens para escritório e presentes criativos. Segundo o briefing, tem 7 anos de atuação e 25 filiais.</p>
+      <p>O objetivo é atender aos clientes com um site de navegação simples. O público-alvo são pessoas que gostam de ler, de boas histórias e de se expressar de forma artística.</p>
+      <p>O site permite consultar o catálogo, criar uma conta, favoritar livros, montar o carrinho e registrar pedidos simulados.</p>
+      <p><a href="empresa.html">Ver as respostas do briefing</a></p>
     </section>
 
-    <!-- ===== 2. ARQUITETURA DE ARQUIVOS ===== -->
-    <section style="margin-top: var(--espaco-lg);">
-      <h2>2. Arquitetura de Arquivos</h2>
-      <dl class="lista-arquitetura">
-        <dt>homepage.html</dt>
-        <dd>Página inicial: carrossel de banners no topo (com a propaganda de Amanhecer na Colheita e as de patrocinadores), dois anúncios, lançamentos e logos parceiros.</dd>
-
-        <dt>catalogo.html</dt>
-        <dd>Listagem dos produtos com filtros por gênero e paginação (40 livros por página).</dd>
-
-        <dt>pesquisar.html</dt>
-        <dd>Pesquisa por título, autor ou gênero, mostrando só os livros disponíveis para compra.</dd>
-
-        <dt>galeria.html</dt>
-        <dd>Galeria com as capas de livros organizadas em grade de 3 colunas.</dd>
-
-        <dt>carrinho.html</dt>
-        <dd>Carrinho de compras: itens, quantidades, resumo do pedido e escolha entre PIX e cartão. Inclui o endereço de entrega, com busca de CEP. Os itens e o endereço ficam salvos no navegador (localStorage).</dd>
-
-        <dt>categorias.html</dt>
-        <dd>Lista os gêneros de livros em cartões com capas; cada cartão abre o catálogo já filtrado (catalogo.html?genero=...).</dd>
-
-        <dt>favoritos.html</dt>
-        <dd>Livros marcados com o coração, guardados no navegador (localStorage).</dd>
-
-        <dt>empresa.html</dt>
-        <dd>Página institucional com as respostas do briefing de 17 questões.</dd>
-
-        <dt>documento.html</dt>
-        <dd>Esta página: documentação técnica, wireframes e mapeamento de requisitos.</dd>
-
-        <dt>paginas-produtos/produto.html</dt>
-        <dd>Template único de produto, preenchido dinamicamente via JavaScript a partir do parâmetro <code>?id=</code> na URL.</dd>
-
-        <dt>js/produtos-api.js</dt>
-        <dd>Carregador compartilhado de produtos via API PHP.</dd>
-        <dt>api/produtos.php e api/imagem.php</dt>
-        <dd>Consultam produtos e imagens no MySQL.</dd>
-
-        <dt>css/main.css</dt>
-        <dd>Folha de estilo global: variáveis de design, layout do cabeçalho/rodapé e estilos de cada seção.</dd>
-
-        <dt>img/</dt>
-        <dd>Imagens do site, organizadas em subpastas: <code>produtos/</code>, <code>banners/</code>, <code>logo/</code> e <code>parceiros/</code>.</dd>
-      </dl>
+    <section id="rf" class="doc-secao">
+      <h2>2. Requisitos funcionais</h2>
+      <div class="rolagem"><table class="tabela-requisitos">
+        <thead><tr><th>Código</th><th>Descrição</th></tr></thead>
+        <tbody>
+          <tr><td>RF01</td><td>Cadastrar conta com nome, e-mail, senha, CPF e CEP (opcional).</td></tr>
+          <tr><td>RF02</td><td>Entrar e sair da conta.</td></tr>
+          <tr><td>RF03</td><td>Consultar e editar os dados do perfil.</td></tr>
+          <tr><td>RF04</td><td>Alterar a senha da conta.</td></tr>
+          <tr><td>RF05</td><td>Excluir a própria conta.</td></tr>
+          <tr><td>RF06</td><td>Consultar o catálogo, filtrar por gênero e navegar por categorias.</td></tr>
+          <tr><td>RF07</td><td>Pesquisar livros por título, autor ou gênero.</td></tr>
+          <tr><td>RF08</td><td>Ver os detalhes de um produto.</td></tr>
+          <tr><td>RF09</td><td>Adicionar e remover favoritos.</td></tr>
+          <tr><td>RF10</td><td>Adicionar, alterar a quantidade e remover itens do carrinho.</td></tr>
+          <tr><td>RF11</td><td>Calcular subtotal, desconto no PIX, total e parcelas.</td></tr>
+          <tr><td>RF12</td><td>Preencher o endereço a partir do CEP e salvá-lo.</td></tr>
+          <tr><td>RF13</td><td>Salvar carrinho, favoritos e endereço na conta.</td></tr>
+          <tr><td>RF14</td><td>Finalizar um pedido simulado, com frete por região.</td></tr>
+          <tr><td>RF15</td><td>Consultar o histórico em Meus Pedidos.</td></tr>
+          <tr><td>RF16</td><td>Alternar entre modo claro e escuro.</td></tr>
+          <tr><td>RF17</td><td>Baixar o logotipo e o folder da marca.</td></tr>
+        </tbody>
+      </table></div>
     </section>
 
-    <!-- ===== 3. WIREFRAMES (Req 8) ===== -->
-    <section style="margin-top: var(--espaco-lg);">
-      <h2>3. Wireframes</h2>
-      <p style="margin-bottom: var(--espaco-md);">
-        Esboços de baixa fidelidade das páginas do site.
-      </p>
+    <section id="rnf" class="doc-secao">
+      <h2>3. Requisitos não funcionais</h2>
+      <div class="rolagem"><table class="tabela-requisitos">
+        <thead><tr><th>Código</th><th>Categoria</th><th>Descrição</th></tr></thead>
+        <tbody>
+          <tr><td>RNF01</td><td>Plataforma</td><td>Executar em servidor Apache com PHP e banco MySQL/MariaDB (XAMPP).</td></tr>
+          <tr><td>RNF02</td><td>Compatibilidade</td><td>Funcionar nas versões atuais dos navegadores Chrome e Edge.</td></tr>
+          <tr><td>RNF03</td><td>Usabilidade</td><td>Adaptar o layout a computadores e celulares.</td></tr>
+          <tr><td>RNF04</td><td>Segurança</td><td>Armazenar senhas como hash e usar consultas preparadas.</td></tr>
+          <tr><td>RNF05</td><td>Conectividade</td><td>Exigir internet para a busca de CEP (ViaCEP) e as fontes do Google.</td></tr>
+          <tr><td>RNF06</td><td>Persistência</td><td>Manter os dados das contas e dos pedidos no banco de dados.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
 
-      <div class="grade-wireframes">
+    <section id="rn" class="doc-secao">
+      <h2>4. Regras de negócio</h2>
+      <div class="rolagem"><table class="tabela-requisitos">
+        <thead><tr><th>Código</th><th>Regra</th></tr></thead>
+        <tbody>
+          <tr><td>RN01</td><td>Cada e-mail só pode ter uma conta.</td></tr>
+          <tr><td>RN02</td><td>O CPF é obrigatório no cadastro, no formato 000.000.000-00.</td></tr>
+          <tr><td>RN03</td><td>A senha deve ter no mínimo 6 caracteres.</td></tr>
+          <tr><td>RN04</td><td>A troca de senha exige a senha atual.</td></tr>
+          <tr><td>RN05</td><td>Somente o usuário logado acessa o perfil e Meus Pedidos.</td></tr>
+          <tr><td>RN06</td><td>Para finalizar a compra, o usuário precisa estar logado.</td></tr>
+          <tr><td>RN07</td><td>O endereço de entrega é obrigatório para finalizar a compra.</td></tr>
+          <tr><td>RN08</td><td>O pagamento por PIX tem 5% de desconto.</td></tr>
+          <tr><td>RN09</td><td>O cartão permite até 12 parcelas sem juros, com parcela mínima de R$ 50.</td></tr>
+          <tr><td>RN10</td><td>O preço do pedido é obtido do banco de dados.</td></tr>
+          <tr><td>RN11</td><td>Cada usuário vê apenas os próprios pedidos.</td></tr>
+          <tr><td>RN12</td><td>Excluir a conta apaga os dados e pedidos vinculados.</td></tr>
+          <tr><td>RN13</td><td>Os pedidos são simulados, sem cobrança real.</td></tr>
+          <tr><td>RN14</td><td>O frete e o prazo são fixos por região, definida pela UF de entrega.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
 
-        <!-- Wireframe: Homepage -->
-        <figure class="wireframe-card">
-          <img class="wireframe-svg" src="img/wireframes/homepage.png" alt="Wireframe: homepage.html">
-          <figcaption>homepage.html</figcaption>
-        </figure>
-
-        <!-- Wireframe: Catálogo -->
-        <figure class="wireframe-card">
-          <img class="wireframe-svg" src="img/wireframes/catalogo.png" alt="Wireframe: catalogo.html">
-          <figcaption>catalogo.html</figcaption>
-        </figure>
-
-        <!-- Wireframe: Galeria -->
-        <figure class="wireframe-card">
-          <img class="wireframe-svg" src="img/wireframes/galeria.png" alt="Wireframe: galeria.html">
-          <figcaption>galeria.html</figcaption>
-        </figure>
-
-        <!-- Wireframe: Empresa -->
-        <figure class="wireframe-card">
-          <img class="wireframe-svg" src="img/wireframes/empresa.png" alt="Wireframe: empresa.html">
-          <figcaption>empresa.html</figcaption>
-        </figure>
-
-        <!-- Wireframe: Documento (esta página) -->
-        <figure class="wireframe-card">
-          <img class="wireframe-svg" src="img/wireframes/documento.png" alt="Wireframe: documento.html">
-          <figcaption>documento.html</figcaption>
-        </figure>
-
-        <!-- Wireframe: Produto -->
-        <figure class="wireframe-card">
-          <img class="wireframe-svg" src="img/wireframes/produto.png" alt="Wireframe: paginas-produtos/produto.html">
-          <figcaption>paginas-produtos/produto.html</figcaption>
-        </figure>
-
+    <section id="caso-de-uso" class="doc-secao">
+      <h2>5. Diagrama de caso de uso</h2>
+      <div class="doc-diagrama">
+        <figure class="wireframe-card"><img class="wireframe-svg" src="documentos/diagramas/caso-de-uso.png" alt="Interação do visitante e do cliente com o sistema"><figcaption>Interação do visitante e do cliente com o sistema</figcaption></figure>
       </div>
     </section>
 
-    <!-- ===== 4. DOCUMENTAÇÃO DISPONÍVEL ===== -->
-    <section style="margin-top: var(--espaco-lg);">
-      <h2>4. Documentação Disponível (Logotipo, Folder e Manual de Marca)</h2>
-      <p style="margin-bottom: var(--espaco-md);">
-        Materiais de identidade visual prontos para uso em qualquer peça da Lumina — no site,
-        em impressos ou em apresentações.
-      </p>
+    <section id="fluxo" class="doc-secao">
+      <h2>6. Diagrama de fluxo do sistema</h2>
+      <div class="doc-diagrama">
+        <figure class="wireframe-card"><img class="wireframe-svg" src="documentos/diagramas/fluxo.png" alt="Caminho do cadastro ao pedido"><figcaption>Caminho do cadastro ao pedido</figcaption></figure>
+      </div>
+    </section>
 
+    <section id="wireframes" class="doc-secao">
+      <h2>7. Wireframes</h2>
+      <div class="grade-wireframes">
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/homepage.png" alt="Página inicial"><figcaption>Página inicial</figcaption></figure>
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/catalogo.png" alt="Catálogo"><figcaption>Catálogo</figcaption></figure>
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/categorias.png" alt="Categorias"><figcaption>Categorias</figcaption></figure>
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/produto.png" alt="Produto"><figcaption>Produto</figcaption></figure>
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/pesquisar.png" alt="Pesquisa"><figcaption>Pesquisa</figcaption></figure>
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/favoritos.png" alt="Favoritos"><figcaption>Favoritos</figcaption></figure>
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/carrinho.png" alt="Carrinho"><figcaption>Carrinho</figcaption></figure>
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/cadastro.png" alt="Cadastro"><figcaption>Cadastro</figcaption></figure>
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/login.png" alt="Login"><figcaption>Login</figcaption></figure>
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/perfil.png" alt="Meu perfil"><figcaption>Meu perfil</figcaption></figure>
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/meus-pedidos.png" alt="Meus pedidos"><figcaption>Meus pedidos</figcaption></figure>
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/empresa.png" alt="Empresa"><figcaption>Empresa</figcaption></figure>
+        <figure class="wireframe-card"><img class="wireframe-svg" src="img/wireframes/documento.png" alt="Documentação"><figcaption>Documentação</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="prototipo" class="doc-secao">
+      <h2>8. Protótipo</h2>
+      <!-- Cole o link do Figma no href abaixo -->
+      <p><a id="link-figma" href="">Abrir o protótipo no Figma</a></p>
+    </section>
+
+    <section id="implementacao" class="doc-secao">
+      <h2>9 e 10. Páginas em HTML e CSS e aplicação do JavaScript</h2>
+      <p>As páginas usam HTML5 e a folha de estilo <code>css/main.css</code>.</p>
+      <div class="rolagem"><table class="tabela-requisitos">
+        <thead><tr><th>Item do JavaScript</th><th>Onde está</th></tr></thead>
+        <tbody>
+          <tr><td>Condicionais e controle de fluxo</td><td>js/carrinho.js, js/sincronizar.js</td></tr>
+          <tr><td>Eventos</td><td>js/carrinho.js, js/mascaras.js</td></tr>
+          <tr><td>Métodos</td><td>map, filter e reduce em js/carrinho.js</td></tr>
+          <tr><td>Objetos</td><td>Carrinho e Favoritos em js/main.js</td></tr>
+          <tr><td>Tabelas</td><td>Ficha técnica do produto e Meus Pedidos</td></tr>
+          <tr><td>Funções</td><td>calcularPagamento em js/main.js</td></tr>
+          <tr><td>Interações com o usuário</td><td>Carrinho, favoritos e formulários</td></tr>
+          <tr><td>Automatizações</td><td>Máscaras de CPF e CEP, busca de endereço e sincronização</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="banco" class="doc-secao">
+      <h2>11. Sistema em PHP (CRUD) e banco de dados</h2>
+      <div class="rolagem"><table class="tabela-requisitos">
+        <thead><tr><th>Operação</th><th>Funcionalidade</th><th>Arquivos</th></tr></thead>
+        <tbody>
+          <tr><td>Create</td><td>Cadastro de conta e registro de pedido</td><td>auth/cadastro.php, api/pedido.php</td></tr>
+          <tr><td>Read</td><td>Login, perfil, catálogo e pedidos</td><td>auth/login.php, perfil.php, api/produtos.php, meus-pedidos.php</td></tr>
+          <tr><td>Update</td><td>Dados do perfil, senha e dados da conta</td><td>perfil.php, api/dados.php</td></tr>
+          <tr><td>Delete</td><td>Exclusão da conta</td><td>perfil.php</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Tabelas do banco luminadb</h3>
+      <div class="rolagem"><table class="tabela-requisitos">
+        <thead><tr><th>Tabela</th><th>Finalidade</th></tr></thead>
+        <tbody>
+          <tr><td>usuarios</td><td>Contas dos clientes</td></tr>
+          <tr><td>dados_usuario</td><td>Carrinho, favoritos e endereço de cada conta</td></tr>
+          <tr><td>produtos</td><td>Catálogo</td></tr>
+          <tr><td>imagens</td><td>Capas, banners e logotipos</td></tr>
+          <tr><td>pedidos</td><td>Pedidos simulados</td></tr>
+          <tr><td>itens_pedido</td><td>Livros de cada pedido</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="marca" class="doc-secao">
+      <h2>Logotipo, folder e manual de marca</h2>
       <div class="grade-materiais">
 
         <!-- Logotipo -->
@@ -189,65 +241,53 @@
         <!-- Folder institucional -->
         <article class="card-material">
           <h3>Folder Institucional</h3>
-          <p>Peça de uma página com apresentação da marca, pronta para impressão ou envio digital.</p>
+          <p>Apresentação da marca na identidade da versão 2, em uma página A4.</p>
           <a class="botao" href="documentos/Folder-Institucional-Lumina.pdf" download>↓ Baixar folder (PDF)</a>
         </article>
 
       </div>
     </section>
 
-    <!-- ===== 5. REQUISITOS ATENDIDOS ===== -->
-    <section style="margin-top: var(--espaco-lg);">
-      <h2>5. Requisitos Atendidos</h2>
-      <table class="tabela-requisitos">
-        <caption style="text-align:left; margin-bottom: var(--espaco-xs);">
-          Mapeamento entre os requisitos do Mini Projeto e onde cada um foi implementado
-        </caption>
-        <thead>
-          <tr><th>Req.</th><th>Descrição</th><th>Onde está</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>2</td><td>Briefing de 17 questões</td><td>empresa.html</td></tr>
-          <tr><td>3</td><td>Menu com mínimo 5 itens</td><td>Cabeçalho, todas as páginas</td></tr>
-          <tr><td>4</td><td>Mín. 25 fotos, 3 colunas, mesmo tamanho</td><td>galeria.html (28 capas)</td></tr>
-          <tr><td>5</td><td>Fundo sem repetição de imagem</td><td>css/main.css (banner-inicial usa degradê, não imagem)</td></tr>
-          <tr><td>8</td><td>Wireframes de todas as páginas</td><td>documento.html (esta página)</td></tr>
-          <tr><td>9</td><td>Formatos de texto (negrito, itálico, citação etc.)</td><td>produto.html</td></tr>
-          <tr><td>11</td><td>Mín. 4 propagandas de patrocinadores</td><td>homepage.html (banners no carrossel)</td></tr>
-          <tr><td>12</td><td>Tabela 5×15 com mesclagens e cores</td><td>paginas-produtos/produto.html</td></tr>
-          <tr><td>16</td><td>CSS em todas as páginas + responsividade</td><td>css/main.css</td></tr>
-          <tr><td>17</td><td>JavaScript: eventos, filtros, DOM</td><td>js/*.js (catalogo.js, produto.js, homepage.js)</td></tr>
-        </tbody>
-      </table>
+    <section id="equipe" class="doc-secao">
+      <h2>Equipe</h2>
+      <ul>
+        <li>Felipe Alvarenga</li>
+        <li>João Wíctor Gomes R. de Oliveira</li>
+        <li>Leonardo Maneiro</li>
+        <li>Nathan Henrique da Silva Carvalho</li>
+      </ul>
     </section>
 
-    <!-- ===== 5. DIVISÃO DE RESPONSABILIDADES ===== -->
-    <section style="margin: var(--espaco-lg) 0;">
-      <h2>6. Divisão de Responsabilidades</h2>
-      <dl class="lista-arquitetura">
-        <dt>João Wíctor Gomes Rodrigues de Oliveira</dt>
-        <dd>Design & identidade visual, tratamento de imagens, homepage.html e galeria.html.</dd>
-
-        <dt>Nathan Henrique da Silva Carvalho</dt>
-        <dd>Briefing/empresa.html, ficha técnica (tabela) e catalogo.html.</dd>
-
-        <dt>Leonardo Maneiro</dt>
-        <dd>CSS global, JavaScript (integração de produtos, filtros, eventos) e documentação técnica.</dd>
-      </dl>
-    </section>
-
-    <section style="margin-bottom: var(--espaco-lg);">
-      <h2>7. Planejamento</h2>
-      <a href="documentos/DocumentoDePlanejamento.pdf">Ver Documento de Planejamento (PDF)</a>
-    </section>
   </main>
+
+  <script>
+    // Mostra "Em elaboração" onde o arquivo ainda não foi colocado na pasta.
+    function pendente(elemento, caminho) {
+      const aviso = document.createElement('p');
+      aviso.className = 'doc-pendente';
+      aviso.textContent = 'Em elaboração — arquivo esperado: ' + caminho;
+      elemento.replaceWith(aviso);
+    }
+    document.querySelectorAll('.doc-secao .wireframe-card img').forEach((img) => {
+      const falhou = () => pendente(img, img.getAttribute('src'));
+      if (img.complete && !img.naturalWidth) falhou();
+      else img.addEventListener('error', falhou);
+    });
+    document.querySelectorAll('[data-arquivo]').forEach(async (link) => {
+      const resposta = await fetch(link.href, { method: 'HEAD' });
+      if (!resposta.ok) pendente(link, link.getAttribute('href'));
+    });
+    const figma = document.querySelector('#link-figma');
+    if (!figma.getAttribute('href')) pendente(figma, 'link do Figma em documento.html');
+  </script>
 
   <footer class="rodape">
     <p>Ciência da Computação | Desenvolvimento Web | Turma B</p>
-    <p>João Wíctor Gomes Rodrigues de Oliveira · Leonardo Maneiro · Nathan Henrique da Silva Carvalho</p>
+    <p>Felipe Alvarenga · João Wíctor Gomes R. de Oliveira · Leonardo Maneiro · Nathan Henrique da Silva Carvalho</p>
   </footer>
 
   <script src="js/produtos-api.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/sincronizar.js"></script>
 </body>
 </html>

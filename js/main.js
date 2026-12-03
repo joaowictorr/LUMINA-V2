@@ -130,26 +130,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const acoes = document.createElement('div');
   acoes.className = 'cabecalho-acoes';
 
-  // login: o botão já existe, mas o sistema de login será implementado depois
-  const entrar = document.createElement('button');
-  entrar.type = 'button';
+  // login: leva à tela de entrar (quem já está logado vai direto ao perfil)
+  const entrar = document.createElement('a');
+  entrar.href = prefixo + 'login.php';
   entrar.className = 'botao-entrar';
   entrar.innerHTML = `
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
     <span class="entrar-texto"><small>Olá, faça seu login</small><strong>Entrar</strong></span>`;
   acoes.appendChild(entrar);
 
-  const dialogoLogin = document.createElement('dialog');
-  dialogoLogin.className = 'pedido-dialogo';
-  dialogoLogin.setAttribute('aria-labelledby', 'titulo-login');
-  dialogoLogin.innerHTML = `
-    <h2 id="titulo-login">Entrar na Lumina</h2>
-    <p>O login e o cadastro ainda estão em desenvolvimento e ficarão disponíveis em uma próxima versão do site.</p>
-    <button type="button" class="botao">Entendi</button>`;
-  document.body.appendChild(dialogoLogin);
-  entrar.addEventListener('click', () => dialogoLogin.showModal());
-  dialogoLogin.querySelector('button').addEventListener('click', () => dialogoLogin.close());
-  dialogoLogin.addEventListener('click', (e) => { if (e.target === dialogoLogin) dialogoLogin.close(); });
+  // pergunta ao PHP se há alguém logado e atualiza o cabeçalho
+  fetch(prefixo + 'api/sessao.php')
+    .then((resposta) => resposta.json())
+    .then((sessao) => {
+      if (!sessao.logado) return;
+      entrar.href = prefixo + 'perfil.php';
+      entrar.querySelector('small').textContent = 'Olá, ' + sessao.nome.split(' ')[0];
+      entrar.querySelector('strong').textContent = 'Minha conta';
+    })
+    .catch((erro) => console.error(erro));
 
   // favoritos, com contador
   const naPaginaFavoritos = /favoritos\.html$/.test(window.location.pathname);

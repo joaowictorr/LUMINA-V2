@@ -17,7 +17,7 @@
         <li><a href="homepage.html">Início</a></li>
         <li><a href="catalogo.html">Catálogo</a></li>
         <li><a href="categorias.html">Categorias</a></li>
-        <li><a href="pesquisar.html">Pesquisar</a></li>
+        <li><a href="meus-pedidos.php">Meus pedidos</a></li>
         <li><a href="empresa.html">Empresa</a></li>
         <li><a href="documento.html">Documentos</a></li>
       </ul>
@@ -93,6 +93,7 @@
         <p id="resumo-endereco" class="resumo-endereco">Informe o endereço de entrega ao lado.</p>
         <div class="resumo-linha"><span id="resumo-qtd">Subtotal</span><span id="resumo-subtotal"></span></div>
         <div class="resumo-linha desconto" id="linha-desconto"><span>Desconto PIX (5%)</span><span id="resumo-desconto"></span></div>
+        <div class="resumo-linha"><span id="resumo-frete-texto">Frete</span><span id="resumo-frete">informe a UF</span></div>
         <div class="resumo-linha total"><span>Total</span><span id="resumo-total"></span></div>
 
         <fieldset>
@@ -124,16 +125,18 @@
   <dialog id="dialogo-pedido" class="pedido-dialogo" aria-labelledby="titulo-pedido">
     <h2 id="titulo-pedido">Pedido recebido</h2>
     <p id="texto-pedido"></p>
-    <a href="catalogo.html" class="botao">Voltar ao catálogo</a>
+    <a href="meus-pedidos.php" class="botao">Ver meus pedidos</a>
+    <a href="catalogo.html" class="continuar-comprando">Voltar ao catálogo</a>
   </dialog>
 
   <footer class="rodape">
     <p>Ciência da Computação | Desenvolvimento Web | Turma B</p>
-    <p>João Wíctor Gomes Rodrigues de Oliveira · Leonardo Maneiro · Nathan Henrique da Silva Carvalho</p>
+    <p>Felipe Alvarenga · João Wíctor Gomes R. de Oliveira · Leonardo Maneiro · Nathan Henrique da Silva Carvalho</p>
   </footer>
 
   <script src="js/produtos-api.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/sincronizar.js"></script>
   <script src="js/carrinho.js"></script>
 </body>
 </html>

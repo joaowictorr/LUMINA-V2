@@ -43,10 +43,22 @@ function renderizarCarrinho() {
   atualizarResumo(itens);
 }
 
+let FRETES = {}; // tabela de frete, carregada de api/frete.php
+
+function freteDaUf(uf) {
+  const achado = Object.entries(FRETES).find(([, frete]) => frete.ufs.includes(uf));
+  return achado ? { regiao: achado[0], ...achado[1] } : null;
+}
+
 function atualizarResumo(itens) {
   const subtotal = itens.reduce((soma, { produto, qtd }) => soma + produto.preco * qtd, 0);
   const totalLivros = itens.reduce((soma, { qtd }) => soma + qtd, 0);
   const pagamento = calcularPagamento(subtotal);
+  const frete = freteDaUf(document.querySelector('#end-uf').value);
+  const valorFrete = frete ? frete.valor : 0;
+  const parcelado = calcularPagamento(subtotal + valorFrete);
+  document.querySelector('#resumo-frete-texto').textContent = frete ? `Frete ${frete.regiao} (${frete.dias} dias úteis)` : 'Frete';
+  document.querySelector('#resumo-frete').textContent = frete ? formatarPreco(frete.valor) : 'informe a UF';
   const usaPix = document.querySelector('input[name="pagamento"]:checked').value === 'pix';
 
   document.querySelector('#resumo-qtd').textContent =
@@ -56,12 +68,12 @@ function atualizarResumo(itens) {
   const linhaDesconto = document.querySelector('#linha-desconto');
   linhaDesconto.hidden = !usaPix;
   document.querySelector('#resumo-desconto').textContent = '− ' + formatarPreco(subtotal - pagamento.valorPix);
-  document.querySelector('#resumo-total').textContent = formatarPreco(usaPix ? pagamento.valorPix : subtotal);
+  document.querySelector('#resumo-total').textContent = formatarPreco((usaPix ? pagamento.valorPix : subtotal) + valorFrete);
 
-  document.querySelector('#detalhe-pix').textContent = `${formatarPreco(pagamento.valorPix)} à vista`;
-  document.querySelector('#detalhe-cartao').textContent = pagamento.parcelas > 1
-    ? `em até ${pagamento.parcelas}x de ${formatarPreco(pagamento.valorParcela)} sem juros`
-    : `${formatarPreco(subtotal)} à vista`;
+  document.querySelector('#detalhe-pix').textContent = `${formatarPreco(pagamento.valorPix + valorFrete)} à vista`;
+  document.querySelector('#detalhe-cartao').textContent = parcelado.parcelas > 1
+    ? `em até ${parcelado.parcelas}x de ${formatarPreco(parcelado.valorParcela)} sem juros`
+    : `${formatarPreco(subtotal + valorFrete)} à vista`;
 }
 
 
@@ -99,10 +111,21 @@ function iniciarEndereco() {
 
   campo('uf').insertAdjacentHTML('beforeend', ESTADOS.map((uf) => `<option value="${uf}">${uf}</option>`).join(''));
 
-  // preenche com o endereço salvo, se houver
-  const salvo = lerEndereco();
-  if (salvo) Object.keys(salvo).forEach((nome) => { if (campo(nome)) campo(nome).value = salvo[nome]; });
-  atualizarResumoEndereco(salvo);
+  // preenche com o endereço salvo; sem ele, parte do CEP do cadastro
+  function preencher() {
+    const salvo = lerEndereco();
+    form.reset();
+    dizer('');
+    if (salvo) Object.keys(salvo).forEach((nome) => { if (campo(nome)) campo(nome).value = salvo[nome]; });
+    atualizarResumoEndereco(salvo);
+    document.dispatchEvent(new CustomEvent('frete:mudou'));
+    const cepConta = localStorage.getItem('lumina-cep-conta');
+    if (!salvo && cepConta) {
+      campo('cep').value = cepConta;
+      campo('cep').dispatchEvent(new Event('input')); // busca na ViaCEP
+    }
+  }
+  document.addEventListener('conta:carregada', preencher);
 
   // busca o CEP assim que os 8 dígitos forem digitados
   campo('cep').addEventListener('input', async () => {
@@ -119,12 +142,15 @@ function iniciarEndereco() {
       campo('bairro').value = dados.bairro || campo('bairro').value;
       campo('cidade').value = dados.localidade || '';
       campo('uf').value = dados.uf || '';
+      document.dispatchEvent(new CustomEvent('frete:mudou'));
       dizer('Endereço encontrado. Informe o número.');
       campo('numero').focus();
     } catch (erro) {
       dizer('Não foi possível buscar o CEP agora. Preencha o endereço à mão.');
     }
   });
+
+  preencher(); // depois de registrar a busca do CEP
 
   form.addEventListener('submit', (evento) => {
     evento.preventDefault();
@@ -141,12 +167,16 @@ function gravarEndereco(form) {
   });
   try { localStorage.setItem(CHAVE_ENDERECO, JSON.stringify(endereco)); } catch (e) {}
   atualizarResumoEndereco(endereco);
+  document.dispatchEvent(new CustomEvent('endereco:mudou'));
   return endereco;
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
   if (!(await prepararProdutos())) return;
   if (!document.querySelector('#carrinho-conteudo')) return;
+  FRETES = await (await fetch('api/frete.php')).json();
+  document.addEventListener('frete:mudou', renderizarCarrinho);
+  document.querySelector('#end-uf').addEventListener('change', renderizarCarrinho);
   iniciarEndereco();
 
   // botões + / − / remover de cada item (um único listener na lista)
@@ -168,20 +198,45 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('input[name="pagamento"]').forEach((radio) =>
     radio.addEventListener('change', renderizarCarrinho));
 
-  // Finalizar: não há servidor, então o pedido é apenas simulado.
-  // Só continua se o endereço de entrega estiver preenchido.
-  document.querySelector('#botao-finalizar').addEventListener('click', () => {
+  // Finalizar: o pedido é simulado (sem cobrança), mas fica gravado na conta.
+  // Só continua com o endereço preenchido e com o usuário logado.
+  const botaoFinalizar = document.querySelector('#botao-finalizar');
+  botaoFinalizar.addEventListener('click', async () => {
     const form = document.querySelector('#form-endereco');
     if (!form.reportValidity()) {
       form.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
     const endereco = gravarEndereco(form);
-    const numero = 'LUM-' + String(Date.now()).slice(-6);
-    document.querySelector('#texto-pedido').textContent =
-      `Seu pedido ${numero} será enviado para ${endereco.cidade}/${endereco.uf}. Este site é um projeto acadêmico, então nenhuma cobrança é feita.`;
-    Carrinho.limpar();
-    document.querySelector('#dialogo-pedido').showModal();
+    botaoFinalizar.disabled = true; // evita pedido repetido com clique duplo
+    try {
+      const resposta = await fetch('api/pedido.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          itens: Carrinho.obter(),
+          uf: endereco.uf,
+          pagamento: document.querySelector('input[name="pagamento"]:checked').value
+        })
+      });
+      if (resposta.status === 401) {
+        alert('Faça login para finalizar a compra. Seu carrinho será mantido.');
+        window.location.href = 'login.php';
+        return;
+      }
+      const dados = await resposta.json();
+      if (!resposta.ok) throw new Error(dados.erro);
+
+      document.querySelector('#texto-pedido').textContent =
+        `Seu pedido nº ${dados.pedido} será enviado para ${endereco.cidade}/${endereco.uf}. Este site é um projeto acadêmico, então nenhuma cobrança é feita.`;
+      Carrinho.limpar();
+      document.querySelector('#dialogo-pedido').showModal();
+    } catch (erro) {
+      console.error(erro);
+      alert('Não foi possível registrar o pedido. Tente novamente.');
+    } finally {
+      botaoFinalizar.disabled = false;
+    }
   });
 
   document.addEventListener('carrinho:mudou', renderizarCarrinho);

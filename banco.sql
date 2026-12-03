@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 30/11/2026 às 21:37
+-- Tempo de geração: 03/12/2026 às 03:25
 -- Versão do servidor: 10.11.19-MariaDB
 -- Versão do PHP: 8.4.28
 
@@ -20,10 +20,7 @@ SET time_zone = "+00:00";
 --
 -- Banco de dados: `luminadb`
 --
-CREATE DATABASE IF NOT EXISTS `luminadb`
-DEFAULT CHARACTER SET utf8mb4
-COLLATE utf8mb4_general_ci;
-
+CREATE DATABASE IF NOT EXISTS `luminadb` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `luminadb`;
 
 -- --------------------------------------------------------
@@ -40,6 +37,27 @@ CREATE TABLE `contatos` (
   `mensagem` text NOT NULL,
   `criado_em` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `dados_usuario`
+--
+
+CREATE TABLE `dados_usuario` (
+  `usuario_id` int(11) NOT NULL,
+  `carrinho` text NOT NULL,
+  `favoritos` text NOT NULL,
+  `endereco` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `dados_usuario`
+--
+
+INSERT INTO `dados_usuario` (`usuario_id`, `carrinho`, `favoritos`, `endereco`) VALUES
+(1, '{}', '[9,8,10,7]', '{\"nome\":\"Jo\\u00e3o\",\"cep\":\"72015-940\",\"rua\":\"CSB 4 Lotes 1\\/2 Bloco A B C D\",\"numero\":\"1\",\"complemento\":\"\",\"bairro\":\"Taguatinga Sul\",\"cidade\":\"Bras\\u00edlia\",\"uf\":\"DF\"}'),
+(2, '{}', '[1,2,3]', NULL);
 
 -- --------------------------------------------------------
 
@@ -394,8 +412,18 @@ CREATE TABLE `usuarios` (
   `email` varchar(150) NOT NULL,
   `senha` varchar(255) NOT NULL,
   `telefone` varchar(20) DEFAULT NULL,
-  `criado_em` timestamp NULL DEFAULT current_timestamp()
+  `criado_em` timestamp NULL DEFAULT current_timestamp(),
+  `cpf` varchar(14) DEFAULT NULL,
+  `cep` varchar(9) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `usuarios`
+--
+
+INSERT INTO `usuarios` (`id`, `nome`, `email`, `senha`, `telefone`, `criado_em`, `cpf`, `cep`) VALUES
+(1, 'João Wíctor', 'joaowictorgomesoliveira@gmail.com', '$2y$12$.FRYoIU9N3vqDBX41RKG4uK/S9LlXfDWtn6LT8ytN7DKUtm4B48Fi', '61996397813', '2026-12-03 01:23:19', '123.456.789-10', '72015-940'),
+(2, 'Nathanael', 'nathan@gmail.com', '$2y$12$t/fLjxjphrxPnxlzejskWOrrei/h2gskbHQseNkD9oqrHukVoxi/a', '61996397813', '2026-12-03 01:35:01', '123.456.789-11', '72015-941');
 
 --
 -- Índices para tabelas despejadas
@@ -406,6 +434,12 @@ CREATE TABLE `usuarios` (
 --
 ALTER TABLE `contatos`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Índices de tabela `dados_usuario`
+--
+ALTER TABLE `dados_usuario`
+  ADD PRIMARY KEY (`usuario_id`);
 
 --
 -- Índices de tabela `imagens`
@@ -481,11 +515,17 @@ ALTER TABLE `produtos`
 -- AUTO_INCREMENT de tabela `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Restrições para tabelas despejadas
 --
+
+--
+-- Restrições para tabelas `dados_usuario`
+--
+ALTER TABLE `dados_usuario`
+  ADD CONSTRAINT `fk_dados_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE;
 
 --
 -- Restrições para tabelas `imagens`

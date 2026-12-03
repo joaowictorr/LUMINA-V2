@@ -1735,6 +1735,7 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); }
 .visualmente-oculto { position: absolute; left: -9999px; }
 
 .botao-entrar {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -1884,3 +1885,55 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); }
   .campo-1, .campo-2 { grid-column: span 1; }
   .campo-3, .campo-4, .campo-6 { grid-column: span 2; }
 }
+
+/* ========== Páginas de conta: login, cadastro e perfil ========== */
+.pagina-conta h1 { margin-bottom: 1.25rem; }
+.pagina-conta p { margin: 0 0 1rem; line-height: 1.6; }
+.pagina-conta p:empty { display: none; }
+.pagina-conta p[role] { padding: 0.8rem 1rem; border: 1px solid var(--cor-borda); border-radius: 12px; background: var(--cor-superficie); }
+.pagina-conta .form-endereco { row-gap: 1.25rem; padding: 1.5rem; margin-bottom: 1.5rem; background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio-card); }
+.pagina-conta .campo { gap: 0.5rem; grid-column: 1 / -1; }
+.pagina-conta .form-endereco > .campo-6 { grid-column: 1 / -1; }
+.acoes-conta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--cor-borda); }
+.acoes-conta a { padding: 0.5rem 0; font-weight: 600; text-decoration: underline; }
+
+/* menu centralizado, ocupando melhor a faixa */
+.cabecalho nav { width: 100%; }
+@media (min-width: 900px) { .cabecalho .menu-principal { justify-content: center; } }
+
+/* ========== Meus pedidos ========== */
+.pedido { padding: 1.5rem; margin-bottom: 1.5rem; background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio-card); }
+.pedido h2 { margin-bottom: 0.5rem; }
+.pedido-tabela { overflow-x: auto; margin-bottom: 1rem; }
+.pedido table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.pedido th, .pedido td { padding: 0.6rem 0.4rem; text-align: left; border-bottom: 1px solid var(--cor-borda); }
+.pedido td:not(:first-child) { white-space: nowrap; }
+
+/* ========== Página de documentação ========== */
+.doc-secao { margin: 3rem 0; scroll-margin-top: 1rem; }
+.doc-secao h2 { margin-bottom: 1rem; }
+.doc-secao h3 { margin: 1.5rem 0 0.75rem; }
+.doc-secao > p { margin-bottom: 0.75rem; }
+.doc-indice { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+.doc-indice a { display: block; padding: 0.4rem 0.9rem; border: 1px solid var(--cor-borda); border-radius: 999px; background: var(--cor-superficie); }
+.rolagem { overflow-x: auto; }
+.doc-diagrama { max-width: 800px; }
+.doc-diagrama img { width: 100%; height: auto; }
+.doc-pendente { padding: 1.5rem 1rem; border: 1px dashed var(--cor-borda); border-radius: 12px; text-align: center; color: var(--cor-texto-suave); overflow-wrap: anywhere; }
+
+/* ========== Área "Minha conta" ========== */
+.pagina-conta .conta-topo { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.conta-topo div { display: flex; flex-direction: column; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.conta-topo div span { color: var(--cor-texto-suave); font-size: 0.9rem; }
+.conta-topo > a { font-weight: 600; text-decoration: underline; }
+.conta-avatar { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--cor-destaque); color: #0a1f5c; font-size: 1.5rem; font-weight: 700; text-transform: uppercase; }
+.conta-abas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; padding: 0.4rem; margin-bottom: 1.5rem; border: 1px solid var(--cor-borda); border-radius: 999px; background: var(--cor-superficie); }
+.conta-abas a { padding: 0.7rem; border-radius: 999px; text-align: center; font-weight: 600; }
+.conta-abas a[aria-current] { background: var(--cor-primaria); color: #fff; }
+.conta-abas b { display: inline-block; min-width: 1.5rem; margin-left: 0.3rem; border-radius: 999px; background: var(--cor-destaque); color: #0a1f5c; font-size: 0.8rem; }
+.conta-ultimo { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1rem 1.25rem; margin-bottom: 1.5rem; border: 2px solid var(--cor-destaque); border-radius: var(--raio-card); background: var(--cor-superficie); }
+.conta-ultimo span { display: flex; flex-direction: column; }
+.conta-ultimo span:last-child { text-align: right; }
+.conta-ultimo small { color: var(--cor-texto-suave); }
+.conta-senha { margin-bottom: 1.5rem; }
+.conta-senha summary { padding: 1rem 1.25rem; margin-bottom: 0.75rem; border: 1px solid var(--cor-borda); border-radius: var(--raio-card); background: var(--cor-superficie); font-weight: 600; cursor: pointer; }
